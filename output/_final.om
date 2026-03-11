@@ -1,0 +1,2819 @@
+.ui#authify
+    .aside#'side_bar
+    /page#page_category_key
+    /auth_page#auth_action
+    .session
+        .selected_category := string(.default : "clients")
+        .current_client_index := number(.default : 47)
+        .current_client_id := string(.default : "")
+        .current_project_scope := string(.default : "")
+        .current_project_index := number(.default : 282)
+        .open_add_client_form? := boolean(.default : 'false)
+        .open_add_project_form? := boolean(.default : 'false)
+        
+        .open_edit_client_form? := boolean(.default : 'false)
+        .theme := .theme(.default : 'dark)
+        .no_project := boolean(.default : 'false)
+
+        .valid_tokens := number(.default : 6)
+
+        .expired_tokens := number(.default : 4)
+        .total_items := number(.default : 0)
+
+        .valid_percentage := number(.default : 60)
+        .expired_percentage := number(.default : 40)
+
+.aside#('side_bar, ui#authify)
+    .text#'title(.value : "AccessAce")
+    .image#'logo(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/logo.png")
+    /main#main_key
+        .text#'val(.value : .main_key.to#'capitalise)
+        /pressed@_ 
+            .ui#authify.selected_category_ : .main_key
+            .ui#authify.valid_percentage_ : .ui#authify.valid_tokens / (.ui#authify.valid_tokens + .ui#authify.expired_tokens) * 100  
+            .ui#authify.expired_percentage_ : .ui#authify.expired_tokens / (.ui#authify.valid_tokens + .ui#authify.expired_tokens) * 100 
+    .text#1(.value : "Powered By")
+    .image#'om(.source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/pali_logo_color.png")
+            
+            
+        
+                      
+               
+.page#('dashboard, ui#authify) 
+    .container#'header_dashboard
+        .text#'dashboardheading(.value : "Dashboard")
+        .text#'subtitle(.value : "Overview of your token management system")
+        .icon#'sun
+            .source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/sun.png"
+    .container#'token_activity
+        .text#'heading(.value : "Token Activity (7 Days Overview)")
+        .text#1(.value : "1")
+        .text#2(.value : "2")
+        .text#3(.value : "3")
+        .text#4(.value : "4")
+        .text#5(.value : "5")
+        .text#6(.value : "6")
+        .text#7(.value : "7")
+        .text#8(.value : "Created")
+        .text#9(.value : "Regenerated")
+        .text#10(.value : "Deleted")
+        /container#(authify-all_week_activity[](.current_page : .ui.selected_category))  
+
+
+    .container#'token_status
+        .text#'heading(.value : "Token Status Distribution")
+        .text#'valid(.value : "Valid : ")
+        .text#'valid_tokens(.value : .ui#authify.valid_tokens.to#'string)       
+        .text#'expired(.value : "Expired : ")
+        .text#'expired_tokens(.value : .ui#authify.expired_tokens.to#'string)
+        .text#'percentage1(.value : " (" + .ui#authify.valid_percentage.to#'string.slice(1, 5) + "%)")
+        .text#'percentage2(.value : " (" + .ui#authify.expired_percentage.to#'string.slice(1, 5) + "%)")
+        .text#'no_data(.value : "No Data Available")
+        
+
+    .container#'project_per_client
+        .text#'heading(.value : "Project Per Client")
+        /container#(authify-all_clients[](.current_page : .ui.selected_category))
+            .text#'name(.value : .all_clients.name.to#'string)
+            .text#'project_count(.value : .all_clients.project_count.to#'string)   
+            .text#'projects(.value : " Projects")
+            .image#'profile(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/profile.png")
+
+    
+    .container#'recent_activity
+        .text#'heading(.value : "Recent Activity")
+        .text#'view_all(.value : "View All")
+        .container#'log_parent
+            /container#(authify-all_recent_activity[](.current_page : .ui.selected_category))
+
+                .text#'action(.value : .container.key.action)           
+                .text#'details(.value : .container.key.details)
+                .text#'time(.value : .container.key.time)
+                
+    
+    
+    
+    .container#'info_parent
+        /container#(authify-all_dashboard_info[](.current_page : .ui.selected_category))
+            .text#'total_clients(.value : .container.key.total_clients.to#'string)
+            .text#'total_projects(.value : .all_dashboard_info.total_projects.to#'string)
+            .text#'expired_tokens(.value : .all_dashboard_info.expired_tokens.to#'string)
+            .text#'valid_tokens(.value : .all_dashboard_info.valid_tokens.to#'string)
+        
+
+            .text#'total_clients_title(.value : "Total Clients")
+            .text#'total_projects_title(.value : "Total Projects")
+            .text#'expired_tokens_title(.value : "Expired Tokens")
+            .text#'valid_tokens_title(.value : "Valid Tokens")
+
+
+            .image#'contact_icon(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/contact_icon.png")
+            .image#'project_icon(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/project_icon.png")
+            .image#valid_token(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/valid_token.png")
+            .image#expired_token(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/expired_token.png")
+            .image#rise(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/rise.png")
+            ||(.all_dashboard_info.total_projects.is?(0))
+                .debug_print 
+                    .ui#authify.no_project_ : 'true
+                    
+
+            ||(.all_dashboard_info.total_projects.is_not?(0))
+                .debug_print
+                    .ui#authify.no_project_ : 'false
+                    .ui#authify.valid_tokens_ : .all_dashboard_info.valid_tokens
+                    .ui#authify.expired_tokens_ : .all_dashboard_info.expired_tokens
+                    
+          
+
+.page#('clients, ui#authify)
+    .text#'clients(.value : "Clients")
+    .text#'client_description(.value : "Manage your clients and their access credentials")
+    .text#'title(.value : "Authify")
+    .button#'add_new_client
+        .text#'add_new_client(.value : "＋ Add New Client")
+    .form#'add_client
+    /container#(authify-all_clients[](.current_page : .ui.selected_category))
+        .text#'name(.value : .all_clients.name)
+        .text#'description(.value : .all_clients.description)
+        .button#'view
+            .text#'label(.value : "View ➜")
+        /pressed@_
+            .ui#authify.selected_category_ : "client_overview"
+            .ui#authify.current_client_index_ : .all_clients.id
+            .ui#authify.current_client_id_ : .all_clients.client_id
+            .column#(i, page#'client_overview, layout#(ui#authify)).render?_ : 'true
+            
+.page#('client_info, ui#authify)
+        
+    /container#(authify-current_client[](client_id : .ui.current_client_index))
+        .form#'edit_client
+        .button#'back 
+            .text#'label(.value : "⬅ Back to client")
+        .button#'edit_client
+            .text#'label(.value : "Edit Client")
+            /pressed@_ 
+                .ui#authify.open_edit_client_form?_ : 'true
+        .button#'delete 
+            .text#'label(.value : "Delete client")
+        .button#'log 
+            .text#'label(.value : "Activity Log")
+        .text#'client_name(.value : .current_client.name)
+        .text#'client_desc(.value : .current_client.description)
+        .text#'client_id(.value : .current_client.client_id)
+        .text#'client_secret(.value : .current_client.client_secret)
+        .text#'client_id_label(.value : "Client ID")
+        .text#'client_secret_label(.value : "Client Secret")
+        .text#'credentials(.value : "Client Credentials")                    
+        .container#'projects
+            .button#'add_project
+                .text#'label(.value : "＋ Add Project")
+            .text#'projects(.value : "Projects")
+            /container#(authify-all_projects[](client_id : .ui.current_client_index))
+
+                .text#'project_name(.value : .all_projects.name)
+                .text#'project_desc(.value : .all_projects.description)
+                .text#'scopes(.value : "4 scopes")
+                .text#'status
+                    ||(.all_projects.is_valid)
+                        .value : "Valid"
+                    ||!(.all_projects.is_valid)
+                        .value : "Expired"
+                .text#'expires_at(.value : .all_projects.created_time)
+                /pressed@_ 
+                    .ui#authify.current_project_index_ : .all_projects.project_id
+                    .ui#authify.selected_category_ : "project_info"
+                    .column#(i, page#'project_info, layout#(ui#authify)).render?_ : 'true
+            
+
+
+.page#('log, ui#authify)
+    .container#'header_log
+        .text#'title(.value : "Audit Log")
+        .text#'subtitle(.value : "Track all actions and changes across your projects")
+    .text#'action(.value : "Action")
+    .text#'project_id(.value : "Project Name")
+    .text#'client_id(.value : "Client Name")
+    .text#'time(.value : "Time")
+    .container#'log_parent
+        /container#(authify-all_log(.current_page : .ui.selected_category)) 
+            .text#'action(.value : .all_log.action.to#'string)
+            .text#'project_id(.value : .all_log.project_name)
+            .text#'client_id(.value : .all_log.client_name)
+            .text#'time(.value : .all_log.time.to#'string)
+            
+.page#('project_info, ui#authify)
+    .session
+        .open_edit_project_form? := boolean(.default : 'false)
+    /container#(authify-current_project[](project_id : .ui.current_project_index))
+        .button#'back 
+            .text#'label(.value : "⬅ Back to Clients")
+        .button#'edit_project 
+            .text#'label(.value : "Edit Project")
+        .button#'delete_project
+            .text#'label(.value : "Delete Project") 
+        .text#'project_name(.value : .current_project.name)
+        .text#'project_description(.value : .current_project.description)
+        .text#'status
+            ||(.current_project.is_valid)
+                .value : "Valid"
+            ||!(.current_project.is_valid)
+                .value : "Expired"         
+        -- .container#'token_details
+        .text#access_label(.value : "Access Token")
+        .text#refresh_label(.value : "Refresh Token")
+        .text#time_label(.value : "Created Time")
+        .text#'credentials(.value : "Token credentials")
+        .text#'scope_label(.value : "Scope")
+        .box#'access_token(.text#'label(.value : .current_project.access_token))
+            .icon#'copy_access_token
+                .source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png"
+                /pressed@_
+                    .os.clipboard.copy(.current_project.access_token)
+                    .debug_print
+                        "aacka"
+        .box#'refresh_token(.text#'label(.value : .current_project.refresh_token))
+            .icon#'copy_refresh_token
+                .source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png"
+                /pressed@_
+                    .os.clipboard.copy(.current_project.refresh_token)
+        .box#'created_date(.text#'label(.value : .current_project.created_time))
+        .button#'copy_access_token(.text#'label(.value : "COPY"))
+        .button#'copy_refresh_token(.text#'label(.value : "COPY"))
+        .box#'scopes(.text#'label(.value : .current_project.scopes))
+        .form#'edit_project
+
+.page#('trash, ui#authify) 
+    .text#'trashheading(.value : "Trash")
+    .text#'des(.value : "View deleted items and restore or delete them")
+    .button#'clear_all
+        .text#'label(.value : "🗑️ Clear Trash")
+        /pressed@_
+            .authify.*clear_all
+                .id : 1
+            .ui#authify.selected_category_ : "trash"
+
+    
+    .container#'all_deleted_clients_parent
+        /container#(authify-all_deleted_clients[](.current_page : .ui.selected_category))
+            .image#'icon(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/contact_icon.png")
+            .text#'name(.value : .all_deleted_clients.name.to#'string)
+            .text#'id(.value : .all_deleted_clients.id.to#'string)
+            .text#'client_id(.value : .all_deleted_clients.client_id)
+            .text#'deleted_title(.value : "Deleted at ")
+            .text#'deleted_date(.value : .all_deleted_clients.deleted_date)
+            .button#'restore_btn
+                .text#'label(.value : "↺ Restore")
+            .button#'delete_btn 
+                .image#cross_button(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/cross-button.png")
+                .text#'label(.value : " Delete Forever")
+
+
+    .container#'all_deleted_projects_parent            
+        /container#(authify-all_deleted_projects[](.current_page : .ui.selected_category))
+            .image#'icon(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/profile.png")
+            .text#'name(.value : .all_deleted_projects.name.to#'string)
+            .text#'id(.value : .all_deleted_projects.id.to#'string)
+            .text#'description(.value : .all_deleted_projects.description)
+            .text#'deleted_title(.value : "Deleted at ")
+            .text#'deleted_date(.value : .all_deleted_projects.deleted_date)
+            .button#'restore_btn
+                .text#'label(.value : "↺ Restore")
+            .button#'delete_btn 
+                .image#cross_button(.source : "https://vijayapriyags-omstudio-dev-assets.zohostratus.in/cross-button.png")
+                .text#'label(.value : " Delete Forever")
+                
+.page#('client_overview, ui#authify)
+    .session 
+        .is_alert_open? := boolean(.default : 'false)
+        .open_delete_client_form? := boolean(.default : 'false)
+    .container#'client_header
+        .container#'current_client_parent
+            /container#(authify-current_client[](client_id : .ui.current_client_index))
+                .text#'clientname(.value : .current_client.name)
+                .text#'description(.value : .current_client.description)"https://accounts.zoho.in/oauth/v2/auth"
+        .button#'add_project
+            .text#'label(.value : "Add Project")
+        .button#'client_info(.text#'label(.value : "Info"))
+            /pressed@_
+                .ui#authify.selected_category_ : "client_info"    
+        .button#'delete_client(.text#'label(.value : "Delete"))
+            /pressed@_ 
+                .page.open_delete_client_form?_ : 'true
+    .alert#'redirection_alert
+        .text#'message1(.value : "You are about to leave this website and be ")
+        .text#message2(.value : "redirected to https://accounts.zoho.in/oauth/v2/auth")
+        .text#message3(.value : "Do you want to continue?")
+        .button#'confirm(.text#'label(.value : "OK"))
+        .button#'cancel(.text#'label(.value : "Cancel"))
+    .container#'project_parent
+        /container#(authify-all_projects[](client_id : .ui.current_client_index))
+            .text#'name(.value : .all_projects.name)
+            .icon#'info(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/info.png")
+                /pressed@_ 
+                    .ui#authify.current_project_index_ : .all_projects.project_id
+                    .ui#authify.selected_category_ : "project_info"
+            -- .text#'menu(.value : ":")
+            -- .box#'edit_project
+            --     .text#'info(.value : "Info")
+            --         /pressed@_ 
+            --             .ui#authify.current_project_index_ : .all_projects.project_id
+            --             .ui#authify.selected_category_ : "project_info"
+            --             .column#(i, page#'project_info, layout#(ui#authify)).render?_ : 'true   
+            .text#'access_token(.value : .all_projects.access_token)
+            .icon#'copy
+                .source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png"
+                /pressed@_
+                    .os.clipboard.copy(.all_projects.access_token)
+            .icon#'regenerate
+                .source : "https://darshanpm-omstudio-dev-assets.zohostratus.in/regenerate.png"
+            .text#'status
+                ||(.all_projects.is_valid)
+                    .value : "Valid"
+                ||!(.all_projects.is_valid)
+                    .value : "Expired"
+            .text#'date(.value : .all_projects.created_time)
+    .form#'add_project
+    .form#'delete_client
+
+
+    
+/column#(_, row#2, column#(i, page#'dashboard), *, ui#authify)
+    /pressed@_
+        .ui#authify.selected_category_ : "clients"
+
+/column#(2, text#_, row#1, column#'recent_activity, container#_, row#4, column#(i, page#'dashboard), *, ui#authify)
+    /pressed@_
+        .ui#authify.selected_category_ : "log"
+
+--------------------
+
+
+.auth_page#('creation_page, ui#authify)
+    .external_url : "https://accounts.zoho.in/oauth/v2/auth"
+        .param#"response_type" : "code"
+        -- .param#"client_id" : "1000.ITRF6K3WA30OIK2KBT6NJQSM0TJOXF"
+        .param#"client_id" : .ui.current_client_id
+        -- .param#"scope" : "ZohoCliq.webhooks.CREATE"
+        .param#"scope" : .ui#authify.current_project_scope
+        .param#"redirect_uri" : "http://localhost:2507/newProject"
+        .param#"access_type" : "offline"
+        .param#"prompt" : "consent"
+        .param#"state" : |[]
+            |1|(.system.target.is?('web))
+                .concat(["{" , "\"clientId\" : ", .ui#authify.current_client_index.to#'string, ",\"projectId\" : ", .ui.current_project_index.to#'string, ",\"target\" : \"web\"}"])
+            .else
+                .concat(["{" , "\"clientId\" : ", .ui#authify.current_client_index.to#'string, ",\"projectId\" : ", .ui.current_project_index.to#'string, ",\"target\" : \"desktop\"}"])
+               
+.library
+    button == widget
+    main == widget
+    page == widget
+    form == widget 
+    container == widget
+    aside == widget
+    box == widget
+    theme_color == color
+    -- blur_color == color
+    auth_page == widget
+    icon == image
+    alert == widget
+
+    form#(key :: form_key)
+    page#(key :: page_category_key)
+    container#(key :: container_key)
+    aside#(key :: 'side_bar)
+    main#(key :: main_key)
+    box#(key :: box_key)
+    button#(key :: button_key)
+    auth_page#(key :: auth_action)
+    icon#(key :: icon_key)
+        .source : .concat(["https://darshanpm-omstudio-dev-assets.zohostratus.in/", key.to#'string, ".png"])
+    theme_color#(theme :: theme, component :: component)
+        .^alpha : 100.percent
+    alert#(key :: alert_page)
+    -- -- text_btn()
+
+    theme == |{'light, 'dark}
+    component == |{'page, 'container, 'sidebar, 'font_color, 'button, 'border}
+    icon_key == |{.icon_copy_regenerate, 'copy_access_token, 'copy_refresh_token, 'info, 'sun}
+    icon_copy_regenerate == |{'copy, 'regenerate}
+    main_key == |{'clients, 'dashboard, 'trash, 'log}
+    container_key == |{'current_client_projects, 'current_client, 'client_details, 'all_projects, 'projects, authify-all_clients, 'header_log, authify-all_log, 'header_project_info, 'token_details, 'scopes, authify-all_deleted_clients, authify-all_projects, 'project_parent, 'log_parent, authify-limited_log, 'all_deleted_clients_parent, authify-current_client, 'client_header, all_projects-scope, authify-current_project, authify-all_dashboard_info, authify-all_week_activity, page-all_project, 'info_parent, authify-all_deleted_projects, 'all_deleted_projects_parent, authify-all_recent_activity}
+    button_key == |{'add_client, 'back, 'delete_project, 'log, 'project_info, 'edit_project, 'clear_all, 'delete_btn, 'restore_btn, 'info, 'add_project, , 'delete_client, 'client_info, 'add_client, 'cancel_add_client}
+    form_key == |{'add_client, 'add_project, 'edit_client}
+    page_category_key == |{'clients, 'client_info, 'log, 'dashboard, 'project_info, 'trash, 'client_overview}
+    project_form == |{'client_overview, 'client_info}
+    box_key == |{'access_token, 'refresh_token, 'created_date, 'edit_client, 'edit_project, 'scope_list}
+    auth_action ==|{'creation_page, 'refresh_page}
+    alert_page == |{'delete_project, 'delete_client, 'redirection_alert}
+.button#(add_new_client, page#'clients, ui#authify)
+    /pressed@_  
+        .ui.open_add_client_form?_ : 'true
+
+       
+.button#(cancel, form#'add_client, page#'clients, ui#authify)
+    /pressed@_ 
+        .ui.open_add_client_form?_ : 'false
+    
+
+
+.button#('add, form#'add_client, page#'clients, ui#authify)
+    /pressed@_
+        .authify.*add_client
+            .id : 1
+            .name : .form.text_field#'name.value
+            .description : .form.text_field#'description.value
+            .client_id : .form.text_field#'client_id.value
+            .client_secret : .form.text_field#'client_secret.value
+            .project_count : 0
+        .ui.open_add_client_form?_ : 'false
+        .ui.selected_category_ : "clients"
+
+        
+
+
+.button#(add_project, container#'client_header, page#'client_overview, ui#authify)
+    /pressed@_  
+        .ui.open_add_project_form?_ : 'true
+
+       
+.button#(cancel, form#'add_project, page#'client_overview, ui#authify)
+    /pressed@_ 
+        .ui.open_add_project_form?_ : 'false
+        .debug_print
+            "abcoa"
+.image#(_, form#'add_project, page#'client_overview, ui#authify)
+    /pressed@_ 
+        .form.tick_enabled?_ : !(.form.tick_enabled?_)
+
+.button#(add_project, form#'add_project, page#'client_overview, ui#authify)
+    /pressed@_ 
+        .ui.current_project_scope_ : .form.text_field#'scope.value
+        .ui.current_project_index_ : 0
+        .debug_print
+            .ui.current_client_id
+            .ui.current_project_scope
+            .ui.current_client_index
+            .ui.current_project_index
+        .authify.*add_project
+            -- .id : 0
+            .name : .form.text_field#'name.value 
+            .description : .form.text_area#'description.value 
+            .scope : .form.text_field#'scope.value 
+            .auto_regeneration : .form.tick_enabled? 
+            .created_time : "1111-11-11"
+            .client_id : .ui.current_client_index 
+            .access_token : "" 
+            .refresh_token : "" 
+            .is_valid : 'true 
+        .page.is_alert_open?_ : 'true
+        -- .row#(4, alert#'redirection_alert, column#i, page#'client_overview, layout#(ui#authify)).visible?_ : 'true
+         
+
+--------------- edit Project form
+.button#('edit_project, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_  
+        .debug_print 
+            "Triggered"
+        .page.open_edit_project_form?_ : 'true
+       
+.button#(_, form#'edit_project, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_ 
+        .page.open_edit_project_form?_ : 'false
+
+
+.image#(_, form#'edit_project, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_ 
+        .form.tick_enabled?_ : !(.form.tick_enabled?_)
+
+.button#('edit_project, form#'edit_project, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_
+        .ui.current_project_scope_ : .form.text_field#'scope.value
+        .authify.*edit_project  
+            .name : .form.text_field#'name.value
+            .description : .form.text_area#'description.value
+            .auto_regeneration : .form.tick_enabled?
+            .project_id : .ui.current_project_index
+            .scopes : .form.text_field#'scope.value
+        
+
+
+-- ------------------------ regenerate
+.icon#('regenerate, container#(authify-all_projects), container#'project_parent, page#'client_overview, ui#authify)
+    /pressed@_  
+        .ui.current_project_index_ : .all_projects.project_id
+        .authify.*regenerate(.project_id : .ui.current_project_index)
+        .ui.current_client_index_ : .ui.current_client_index
+        .column#(i, page#'client_overview, layout#(ui#authify)).render?_ : 'true
+
+-- ---------------------------- alert
+.button#('confirm, alert#'redirection_alert, page#'client_overview, ui#authify)
+    /pressed@_
+        .auth_page#('creation_page, ui#authify).visible?_ : 'true
+
+.button#(_, alert#'redirection_alert, page#'client_overview, ui#authify)
+    /pressed@_
+        .page.is_alert_open?_ : 'false
+
+
+.button#('edit_client, form#'edit_client, container#(authify-current_client), page#'client_info, ui#authify)
+    /pressed@_ 
+        .debug_print
+            "VVVVVVVVVVVV"
+        .authify.*edit_client
+            .id : .ui.current_client_index
+            .name : .form.text_field#'name.value
+            .description : .form.text_area#'description.value
+        .ui.open_edit_client_form?_ : 'false
+
+
+.button#('cancel, form#'edit_client, container#(authify-current_client).page#'client_info, ui#authify)
+    /pressed@_ 
+        .ui.open_edit_client_form?_ : 'false
+
+---------------------------- Delete Client
+
+.button#(cancel, form#'delete_client, page#'client_overview, ui#authify)
+    /pressed@_ 
+        .page.open_delete_client_form?_ : 'false
+
+.button#(delete, form#'delete_client, page#'client_overview, ui#authify)
+    /pressed@_ 
+--         .debug_print
+--             "hiii"
+        .authify.*move_to_trash(.id : .ui.current_client_index)
+        .ui.selected_category_ : "clients"
+        .page.open_delete_client_form?_ : 'false
+
+/button#('delete_btn, container#(authify-all_deleted_clients), container#'all_deleted_clients_parent, page#'trash, *, ui#authify)
+    /pressed@_
+        .container.key.*delete_client
+            .id : .container.key.id
+        .ui#authify.selected_category_ : "trash"
+/button#('restore_btn, container#(authify-all_deleted_clients), container#'all_deleted_clients_parent, page#'trash, *, ui#authify)
+    /pressed@_
+        .debug_print
+            .container.key
+        .container.key.*restore_client
+            .id : .container.key.id
+        .ui#authify.selected_category_ : "trash"
+
+
+
+---------------------- delete project
+.button#('delete_project, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_
+        .debug_print
+            "aaaaaaaa"
+        .authify.*delete_project    
+            .project_id : .current_project.project_id
+        .ui.current_client_index_ : .ui.current_client_index  
+        .ui.selected_category_ : "client_overview"
+
+.button#('back, container#(authify-current_project), page#'project_info, ui#authify)
+    /pressed@_
+        .ui#authify.selected_category_ : "client_overview" 
+
+.button#('back, container#(authify-current_client), page#'client_info, ui#authify)
+    /pressed@_
+        .ui#authify.selected_category_ : "client_overview"
+
+/button#('delete_btn, container#(authify-all_deleted_projects), container#'all_deleted_projects_parent, page#'trash, *, ui#authify)
+    /pressed@_
+        .container.key.*delete_project
+            .id : .container.key.project_id
+        .ui#authify.selected_category_ : "trash"
+/button#('restore_btn, container#(authify-all_deleted_projects), container#'all_deleted_projects_parent, page#'trash, *, ui#authify)
+    /pressed@_
+        .container.key.*restore_project
+            .id : .container.key.id
+            .project_id : .container.key.project_id
+        .ui#authify.selected_category_ : "trash"
+
+--------------  image theme
+.icon#('sun, container#'header_dashboard, page#'dashboard, ui#authify)
+    /pressed@_ 
+        |[]
+        |1|(.ui.theme.is('dark))
+            .ui.theme_ : 'light
+        .else
+            .ui.theme_ : 'dark
+.form#('add_client, page#'clients, ui#authify)
+    .text#'name_label(.value : "Client Name")
+    .text_field#'name(.hint : "e.g, production App")
+        ||!(.ui.open_add_client_form?)
+            .value : ""
+    .text#'description_label(.value : "Description")
+    .text_area#'description(.hint : "Describe the purpose of this client")
+        ||!(.ui.open_add_client_form?)
+            .value : ""
+    .text#'client_id_label(.value : "Client ID")
+    .text_field#'client_id
+        ||!(.ui.open_add_client_form?)
+            .value : ""
+    .text#'client_secret_label(.value : "Client Secret")
+    .text_field#'client_secret
+        ||!(.ui.open_add_client_form?) 
+            .value : ""
+    .icon#'info(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/info.png") 
+    .text#'message1(.value : "Redirectional URL in api console should be ")
+    .text#'message2(.value : "https:localhost:2507/newProject")
+    .button#'add(.text#'label(.value : "Add Client"))
+    .button#'cancel(.text#'label(.value : "Cancel"))
+
+
+.form#('add_project, page#'client_overview, ui#authify)
+    .session
+        .tick_enabled? := .boolean(.default : 'false)
+    .text#'name_label(.value : "Project Name")
+    .text_field#'name(.hint : "e.g, Cliq Tokens")
+        ||!(.ui.open_add_project_form?)
+            .value : ""
+    .text#'description_label(.value : "Description")
+    .text_area#'description(.hint : "Describe the purpose of this project")
+        ||!(.ui.open_add_project_form?)
+            .value : ""
+    .text#'scope_label(.value : "Scope")
+    .text_field#'scope(.hint : "Give scope comma separated")
+        ||!(.ui.open_add_project_form?)
+            .value : ""
+    .text#'auto_label(.value : "Auto Regeneration")
+    .button#'add_project(.text#'label(.value : "Add Project"))
+    .button#'cancel(.text#'label(.value : "Cancel"))
+    .image#'check_box(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/check_box.png")
+    .image#'unchecked(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/unchecked.png")
+
+.form#('edit_project, container#(authify-current_project), page#'project_info, ui#authify)
+    .session
+        .tick_enabled? := .boolean(.default : .current_project.auto_regeneration)
+    ||(.page.open_edit_project_form?)
+        -- .debug_print
+        --     .current_project
+        --     .current_project.scopes
+    .text#'name_label(.value : "Project Name")
+    .text_field#'name
+        ||(.page.open_edit_project_form?)
+            .value : .current_project.name
+        ||!(.page.open_edit_project_form?)
+            .value : ""
+    .text#'description_label(.value : "Description")
+    .text_area#'description(.hint : "Describe the purpose of this project")
+        ||(.page.open_edit_project_form?)
+            .value : .current_project.description
+        ||!(.page.open_edit_project_form?)
+            .value : ""
+    .text#'scope_label(.value : "Scope")
+    .text_field#'scope(.hint : "Give scope comma separated")
+        ||(.page.open_edit_project_form?)
+            .value : .current_project.scopes
+        ||!(.page.open_edit_project_form?)
+            .value : ""
+    .text#'auto_label(.value : "Auto Regeneration")
+    .button#'edit_project(.text#'label(.value : " Save "))
+    .button#'cancel(.text#'label(.value : "Cancel"))
+    .image#'check_box(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/check_box.png")
+    .image#'unchecked(.source : "https://abiprasathr-omstudio-dev-assets.zohostratus.in/unchecked.png")
+
+
+.form#('delete_client, page#'client_overview, ui#authify)
+    .text#'confirmation_msg(.value : "Are you sure to delete the client")
+    .button#'cancel(.text#'cancel_label(.value : "Cancel"))
+    .button#'delete(.text#'delete_label(.value : "Delete"))
+        
+
+.form#('edit_client, container#(authify-current_client), page#'client_info, ui#authify)
+    .text#'name_label(.value : "Client Name")
+    .text_field#'name(.hint : "e.g, production App")
+        ||!(.ui.open_edit_client_form?)
+            .value : ""
+        ||(.ui.open_edit_client_form?)
+            .value : .current_client.name
+    .text#'description_label(.value : "Description")
+    .text_area#'description(.hint : "Describe the purpose of this client")
+        ||!(.ui.open_edit_client_form?)
+            .value : ""
+        ||(.ui.open_edit_client_form?)
+            .value : .current_client.description
+    .button#'edit_client(.text#'label(.value : "Save"))
+    .button#'cancel(.text#'label(.value : "Cancel"))
+        /pressed@_ 
+            .ui.open_edit_client_form?_ : 'false
+
+.rest#(`authify.all_clients[]`) : .request#'all_clients
+    .method : "GET"
+    .url : "http://localhost:2507/AllClients"
+    .param#"current_page" : .current_page
+    .success@_ 
+        .json_client_resp[] = .response.json#('json[], "data")
+        -- .debug_print
+        --     .json_client_resp[]
+        .result_return[] = .json_client_resp[]/json_client#_
+            .clients
+                .id : .json_client#('number, "id")
+                .name : .json_client#('string, "name")
+                .description : .json_client#('string, "description")
+                .client_id : .json_client#('string, "client_id")
+                .client_secret : .json_client#('string, "client_secret")
+                .project_count : .json_client#('number, "project_count")
+                .projects : []        
+        .result_return[]
+        
+.rest#(`authify.current_client[]`) : .request#'current_client
+    .method : "GET"
+    .url : "http://localhost:2507/getClient"
+    .param#"clientId" : .client_id
+    .success@_ 
+        -- .debug_print
+        --     "fetched all"
+        .json_task_resp[] = .response.json#('json[], "data")
+        .result_return[] = .json_task_resp[]/json_task#_
+            .clients
+                .id : .json_task#('number, "id")
+                .name : .json_task#('string, "name")
+                .description : .json_task#('string, "description")
+                .client_id : .json_task#('string, "client_id")
+                .client_secret : .json_task#('string, "client_secret")
+                .project_count : 0
+                .projects : []
+        .result_return[]
+
+.rest#(`authify.current_project[]`) : .request#'current_project
+    .method : "GET"
+    .url : "http://localhost:2507/getProject"
+    .param#"projectId" : .project_id
+    .success@_ 
+        -- .debug_print
+        --     "fetched curremfr project
+        .json_task_resp[] = .response.json#('json[], "data")
+        -- .debug_print
+        --     "Current Project"
+            -- .json_task_resp[]
+        .result_return[] = .json_task_resp[]/json_task#_
+            .projects
+                .project_id : .json_task#('number, "project_id")
+                .name : .json_task#('string, "name")
+                .description : .json_task#('string, "description")
+                .access_token : .json_task#('string, "access_token")
+                .refresh_token : .json_task#('string, "refresh_token")
+                .auto_regeneration : .json_task#('boolean, "auto_regeneration")
+                .created_time : .json_task#('string, "created_time")
+                .is_valid : .json_task#('boolean, "is_valid")
+                .scopes : .json_task#('string, "scopes")
+                
+        .result_return[]
+
+.rest#(`authify.all_projects[]`) : .request#'all_projects
+    .method : "GET"
+    .url : "http://localhost:2507/getAllProjects"
+    .param#"clientId" : .client_id
+    .success@_ 
+        -- .debug_print
+        --     "fetched all Projects"
+        .json_project_resp[] = .response.json#('json[], "data")
+        -- .debug_print
+        --     .json_project_resp[]
+        .result_return[] = .json_project_resp[]/json_task#_
+            .projects
+                .project_id : .json_task#('number, "project_id")
+                .name : .json_task#('string, "name")
+                .description : .json_task#('string, "description")
+                .access_token : .json_task#('string, "access_token")
+                .refresh_token : .json_task#('string, "refresh_token")
+                .auto_regeneration : .json_task#('boolean, "auto_regeneration")
+                .created_time : .json_task#('string, "created_time")
+                .is_valid : .json_task#('boolean, "is_valid")
+                .scopes : .json_task#('string, "scopes")
+                -- .created_time : "1111-11-11"
+                -- .scope_list : .json_task#('json[], "scope_list")
+                -- .scope_list : []
+        .result_return[]
+
+
+.rest#(`authify.all_log[]`) : .request#'all_log
+    .method : "GET"
+    .url : "http://localhost:2507/allLog"
+    .param#"current_page" : .current_page
+    .success@_ 
+        -- .debug_print
+        --     "fetched all Logs"
+        .json_task_resp[] = .response.json#('json[], "data")
+        -- .debug_print
+        --     .json_task_resp[]
+        .result_return[] = .json_task_resp[]/json_task#_
+            .log
+                .action : .json_task#('string, "action")
+                .client_name : .json_task#('string, "client_name")
+                .project_name : .json_task#('string, "project_name")
+                .time : .json_task#('string, "time")
+        .result_return[]
+
+
+
+.rest#(`authify.add_client`) : .request#'add_client
+    .method : "POST"
+    .url : "http://localhost:2507/addClient"
+    .attribute#"name" : .name
+    .attribute#"description" : .description
+    .attribute#"client_id" : .client_id
+    .attribute#"client_secret" : .client_secret
+    .success@_ 
+        -- .column#(i, page#'clients, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "added a client to the server!"
+
+.rest#(`authify.add_project`) : .request#'add_project
+    .method : "POST"
+    .url : "http://localhost:2507/addProject"
+    .attribute#"name" : .name
+    .attribute#"description" : .description
+    .attribute#"scope" : .scope
+    .attribute#"clientId" : .client_id
+    .attribute#"autoRegeneration" : .auto_regeneration
+    .success@_ 
+        -- .page#'client_overview.ui#authify.is_alert_open?_ : 'true
+        -- .page#'client_overview.is_alert_open?_ : 'true
+        .debug_print
+            -- .ui.current_project_index
+            "Rest Ended"
+
+
+.rest#(`authify.edit_client`) : .request#'edit_client
+    .method : "POST"
+    .url : "http://localhost:2507/editClient"
+    .attribute#"name" : .name
+    .attribute#"description" : .description
+    .attribute#"clientId" : .id
+    .success@_ 
+        .ui#authify.current_client_index_ : .ui#authify.current_client_index
+        -- .column#(i, page#'clients, layout#(ui#authify)).render?_ : 'true
+        .column#(i, page#'client_info, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "Client Edited"
+
+.rest#(`authify.delete_client`) : .request#'delete_client
+    .method : "POST"
+    .url : "http://localhost:2507/permanentlyDeleteClient"
+    .attribute#"id" : .id
+    .success@_
+        .debug_print
+            "deleted==="
+
+
+.rest#(`authify.all_deleted_clients[]`) : .request#'all_cont
+    .method : "GET"
+    .url : "http://localhost:2507/getAllClientTrash"
+    .param#"current_page" : .current_page
+    .success@_ 
+        .json_task_resp[] = .response.json#('json[], "data")
+        .debug_print
+            .json_task_resp[]
+        .result_return[] = .json_task_resp[]/json_task#_       
+            .client_trash
+                .id : .json_task#('number, "trash_id")    
+                .name : .json_task#('string, "name")
+                .client_id : .json_task#('string, "client_id")
+                .deleted_date : .json_task#('string, "deleted_date")
+        .result_return[]
+
+.rest#(`authify.all_deleted_projects[]`) : .request#'all_projects
+    .method : "GET"
+    .url : "http://localhost:2507/getAllProjectTrash"
+    .param#"current_page" : .current_page
+    
+    .success@_ 
+        .json_task_resp[] = .response.json#('json[], "data")
+        .debug_print
+            .json_task_resp[]
+        .result_return[] = .json_task_resp[]/json_task#_       
+            .project_trash
+                .id : .json_task#('number, "client_id")   
+                .name : .json_task#('string, "name")
+                .project_id : .json_task#('number, "project_id")
+                .deleted_date : .json_task#('string, "deleted_date")
+                .description : .json_task#('string, "description")
+        .result_return[]
+
+
+.rest#(`authify.clear_all`) : .request#'clear_all
+    .method : "POST"
+    .url : "http://localhost:2507/clearClientTrash"
+    .attribute#"id" : .id
+    .success@_ 
+        .column#(i, page#'trash, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "clear_all"
+
+
+.rest#(`client_trash.delete_client`) : .request#'delete_client
+    .method : "POST"
+    .url : "http://localhost:2507/permanentlyDeleteClient"
+    .attribute#"id" : .id
+    .success@_
+        .column#(i, page#'trash, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "deleted==="
+
+
+.rest#(`client_trash.restore_client`) : .request#'restore_client
+    .method : "POST"
+    .url : "http://localhost:2507/restoreClient"
+    .attribute#"id" : .id
+    .success@_
+        .column#(i, page#'trash, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "restore==="
+
+.rest#(`authify.regenerate`) : .request#'regenerate
+    .method : "POST"
+    .url : "http://localhost:2507/regenerateToken"
+    .attribute#"projectId" : .project_id
+    .success@_
+        .debug_print
+            "Token Regenerated"
+
+.rest#(`authify.delete_project`) : .request#'delete_client
+    .method : "POST"
+    .url : "http://localhost:2507/deleteProject"
+    .attribute#"project_id" : .project_id
+    .success@_
+        .column#(i, page#'client_info, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "client deleted"
+
+.rest#(`authify.edit_project`) : .request#'edit_project
+    .method : "POST"
+    .url : "http://localhost:2507/editProject"
+    .attribute#"name" : .name
+    .attribute#"description" : .description
+    .attribute#"scopes" : .scopes
+    .attribute#"auto_regeneration" : .auto_regeneration
+    .attribute#"project_id" : .project_id
+    .success@_
+        .debug_print
+            .response.json#(boolean, "is_scope_changed")
+        .is_changed? = .response.json#('boolean, "is_scope_changed")
+        |[]
+            |1|(.is_changed?)
+                .ui#authify.current_project_index_ : .ui#authify.current_project_index
+                .column#(i, page#'project_info, layout#(ui#authify)).render?_ : 'true
+                -- .debug_print
+                --     "No Scope Change"
+            .else
+                .ui#authify.current_project_index_ : .ui#authify.current_project_index
+                .auth_page#('creation_page, ui#authify).visible?_ : 'true
+
+.rest#(`authify.move_to_trash`) : .request#'move_to_trash
+    .method : "POST"
+    .url : "http://localhost:2507/deleteClient"
+    .attribute#"clientId" : .id
+    .success@_
+        .column#(i, page#'clients, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "Entered for delete"
+
+
+.rest#(`authify.all_week_activity[]`) : .request#'week_activity
+    .method : "GET"
+    .url : "http://localhost:2507/last_week_activity"
+    .param#"current_page" : .current_page
+
+    .success@_  
+        .debug_print
+            "fetched all Activity"       
+        .json_task_resp[] = .response.json#('json[], "data")
+        .debug_print
+            .json_task_resp[]
+
+        .result_return[] = .json_task_resp[]/json_task#_       
+            .week_activity
+                .created : .json_task#('number, "create")   
+                .up_created : .json_task#('number, "up_create")
+                .deleted : .json_task#('number, "delete")
+                .up_deleted : .json_task#('number, "up_delete")
+                .regenerated : .json_task#('number, "regenerate")
+                .up_regenerated : .json_task#('number, "up_regenerate")
+        .result_return[]
+
+
+.rest#(`authify.all_dashboard_info[]`) : .request#'all_dashboard_info
+    .method : "GET"
+    .url : "http://localhost:2507/getDashboardInfo"
+    .param#"current_page" : .current_page
+    .success@_ 
+        .debug_print
+            "fetched all info"
+
+        .json_task_resp[] = .response.json#('json[], "data")
+        .result_return[] = .json_task_resp[]/json_task#_       
+            .dashboard_info
+                .total_clients : .json_task#('number, "total_clients")   
+                .total_projects : .json_task#('number, "total_projects")
+                .valid_tokens : .json_task#('number, "valid_tokens")
+                .expired_tokens : .json_task#('number, "expired_tokens")  
+        .result_return[]
+
+.rest#(`project_trash.delete_project`) : .request#'delete_project
+    .method : "POST"
+    .url : "http://localhost:2507/permanentlyDeleteProject"
+    .attribute#"id" : .id
+    .success@_
+        .column#(i, page#'trash, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "deleted==="
+
+.rest#(`project_trash.restore_project`) : .request#'restore_project
+    .method : "POST"
+    .url : "http://localhost:2507/restoreProject"
+    .attribute#"client_id" : .id
+    .attribute#"project_id" : .project_id
+    .success@_
+        .column#(i, page#'trash, layout#(ui#authify)).render?_ : 'true
+        .debug_print
+            "restore project"
+
+.rest#(`authify.all_recent_activity[]`) : .request#'recent_activity
+    .method : "GET"
+    .url : "http://localhost:2507/recentActivity"
+    .param#"current_page" : .current_page
+    .success@_ 
+        .json_task_resp[] = .response.json#('json[], "data")
+        .debug_print 
+            "==========================="
+            .json_task_resp[] 
+        .result_return[] = .json_task_resp[]/json_task#_
+            .recent_activity
+                .action : .json_task#('string, "action")
+                .details : .json_task#('string, "client_name")
+                .time : .json_task#('string, "time")
+        .result_return[]
+/color#(_ :: |{'white, 'black, 'bg_white, 'blue, 'bg_blue, 'light_grey, 'border_color, 'sky_blue, 'violet, 'green, 'red, 'grey, 'border_grey, 'activity_color1, 'activity_color2, 'activity_color3, 'bg_black})
+    ^.alpha : 100.percent
+
+-- /blur_color#(_ :: 'bg_black)
+
+.color#'white(.red : 255, .green : 255, .blue : 255)
+.color#'black(.red : 0, .green : 0, .blue : 0)
+.color#'bg_white(.red : 243, .green : 243, .blue : 243)
+.color#'light_grey(.red : 125, blue : 130, .green : 147)
+.color#'blue(.red : 21, .green : 93, .blue : 252)
+.color#'bg_blue(.red : 239, .green : 246, .blue : 255)
+.color#'bg_black(.red : 0, .green : 0, .blue : 0, .alpha : 70.percent)
+.color#'border_grey(.red : 211, .green : 211, .blue : 211)
+.color#'grey(.red : 169, .green : 169, .blue : 169)
+.color#'border_color(.red : 45, .green : 55, .blue : 72)
+
+.color#'sky_blue(.red : 43, .green : 127, .blue : 255)
+.color#'violet(.red : 173, .green : 70, .blue : 255)
+.color#'green(.red : 0, .green : 201, .blue : 81)
+.color#'red(.red : 230, .green : 0, .blue : 0)
+
+.color#'activity_color1(.red : 18, .green : 165, .blue : 116)
+.color#'activity_color2(.red : 232, .green : 155, .blue : 32)
+.color#'activity_color3(.red : 211, .green : 71, .blue : 71)
+
+-- rgb(35, 48, 68)
+
+.theme_color#('dark, 'page)(.red : 15, .green : 23, .blue : 41)
+.theme_color#('dark, 'sidebar)(.red : 30, .green : 41, .blue : 59)
+-- .theme_color#('dark, 'container)(.red : 35, .green : 48, .blue : 68)
+.theme_color#('dark, 'container)(.red : 26, .green : 34, .blue : 53)
+.theme_color#('dark, 'font_color)(.red : 255, .green : 255, .blue : 255)
+.theme_color#('dark, 'button)(.red : 59, .green : 130, .blue : 246)
+.theme_color#('dark, 'border)(.red : 45, .green : 55, .blue : 72)
+
+
+.theme_color#('light, 'page)(.red : 249, .green : 250, .blue : 251)
+.theme_color#('light, 'sidebar)(.red : 255, .green : 255, .blue : 255)
+.theme_color#('light, 'container)(.red : 255, .green : 255, .blue : 255)
+.theme_color#('light, 'font_color)(.red : 0, .green : 0, .blue : 0)
+.theme_color#('light, 'button)(.red : 59, .green : 130, .blue : 246)
+.theme_color#('light, 'border)(.red : 0, .green : 0, .blue : 0)
+
+------------------------------------------
+
+.column#(i, page#'client_info, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+    .padding : (.left : 2.percent, .top : 40.px)
+    .scrollable.vertical? : 'true
+    /row#(i, container#(authify-current_client[]))
+        .width : 'expand
+        .height : 'expand
+        .row#(1, button#'back)
+            .cursor : 'pointer
+            .row#(text#'label)
+                .font.size : 20.px
+        .row#2
+        .row#3
+        .row#(4, container#'projects)
+        .row#6
+            .layout#(1, form#'edit_client)
+
+
+-- --row 2         
+.row#(2, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .width : 100.percent
+    .align.horizontal : 'space_between
+    .margin.top : 20.px
+    .column#1
+        .row#(1, text#'client_name)
+            .font : (.size : 30.px, .weight : 600)
+        .row#(2, text#'client_desc)
+            .margin.top : 5.px
+    .column#2
+        .margin.right : 50.px
+        .column#(button#'log)
+            .row#(text#'label)
+        .column#(button#'edit_client)
+            .row#(text#'label)
+        -- .column#(button#'delete)
+        --     .row#(text#'label)
+        
+.column#(button#_ , column#2, row#2 , row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .margin : (.left : 10.px, .right : 10.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .padding : (.top : 10.px, .left : 15.px, .bottom : 10.px, .right : 15.px)
+    .cursor : 'pointer
+    .background : .theme_color#(ui-theme, 'button)
+
+-- -- -- row 3
+.row#(3, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .padding : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .margin : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .width : 95.percent
+    .background : .theme_color#(ui-theme, 'container)
+    .row#(text#'credentials)
+        .font : (.size : 20.px, .weight : 600)
+    .row#1
+    .row#2
+
+.row#(1, row#3, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .width : 100.percent
+    .margin.top : 30.px
+    .column#1
+        .width : 46.percent
+        .row#(1, text#'client_id_label)
+        .row#(2, text#'client_id)    
+    .column#2
+        .margin.left : 3.percent
+        .width : 46.percent
+        .row#(1, text#'client_secret_label)
+        .row#(2, text#'client_secret)
+
+.row#(2, text#_, column#_, row#1, row#3, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    -- .width : 90.percent
+    .padding : (.top : 10.px , .left : 10.px, .bottom : 10.px, .right : 50.px)
+    .background : .theme_color#(ui-theme, 'page)
+    .border.radius : 10.px
+    .margin.top : 10.px
+-- -- row 4
+.row#(4, container#'projects, row#i, container#(authify-current_client), column#(i, page#'client_info, layout#(ui#authify)))
+    .padding : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .margin : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .width : 95.percent
+    .height : 65.percent
+    .scrollable.vertical? : 'true
+    .background : .theme_color#(ui-theme, 'container)
+    .row#1
+    .row#2
+        .width : 'expand
+        .height : 100.percent
+        .scrollable.vertical? : 'true
+        /row#(i, container#(authify-all_projects))
+    
+.row#(1, row#4, container#'projects, row#i, container#(authify-current_client), column#(i, page#'client_info, layout#(ui#authify)))
+    .width : 100.percent
+    .height : 50.px
+    .align.horizontal : 'space_between
+    .column#1
+        .row#(text#'projects)
+            .font : (.size : 20.px, .weight : 600)
+
+/row#(i, container#(authify-all_projects), row#2, row#4, container#'projects, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .width : 100.percent
+    -- .height : 'expand
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .background : theme_color#(ui-theme, 'page)
+    .align : (.horizontal : 'space_between, .vertical : 'center)
+    -- .background : .color#'red
+    .padding : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .margin : (.right : 20.px, .bottom : 10.px)
+    .column#1
+        .width : 33.percent
+        .align : (.horizontal : 'center)
+        .row#(text#'project_name)
+        -- .width : 33.percent
+            .font : (.size : 24.px)
+    -- .row#(2, text#'project_desc)
+    .column#2
+        .width : 33.percent
+        .align : (.horizontal : 'center)
+        .column#(1, text#'expires_at)
+            .background : .theme_color#(ui-theme, 'container)
+            .padding : (.top : 10.px , .left : 10.px, .bottom : 10.px, .right : 10.px)
+            .border.radius : 10.px
+    .column#3
+        .width : 33.percent
+        .align : (.horizontal : 'center)
+        .column#(text#'status)
+            .padding : (.top : 5.px , .left : 10.px, .bottom : 5.px, .right : 10.px)
+            .border.radius : 10.px
+            ||(.container.key.is_valid)
+                .background : .color#'activity_color1
+            ||!(.container.key.is_valid)
+                .background : .color#'activity_color3
+
+/column#(_, row#i, container#(authify-all_projects), *, layout#(ui#authify))
+    .width : 33.percent
+    .align : (.horizontal : 'center)
+-------- form
+
+.layout#(1, form#'edit_client, row#6, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    ||(.ui#authify.open_edit_client_form?)
+        .visible? : 'true
+    ||!(.ui#authify.open_edit_client_form?)
+        .visible? : 'false
+    .width : 'expand
+    .height : 'expand
+    .layout_reference : .layout#(ui#authify)
+    .background : .color#'bg_black
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .column#1
+        .width : 30.percent
+        .padding : (.top : 32.px, .right : 20.px, .left : 20.px, .bottom : 32.px)
+        .border.radius : 12.px
+        .background : .theme_color#(ui-theme, 'page)
+        .row#(1, text#'name_label)
+        .row#(2, text_field#'name)
+        .row#(3, text#'description_label)
+        .row#(4, text_area#'description)
+            .width : 'expand
+            .background : .theme_color#(ui-theme, 'container)
+            .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+            .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+            .height : 150.px
+            .align : (.horizontal : 'left, .vertical : 'start)
+        .row#7
+
+
+.row#(7, column#1, layout#1, form#'edit_client, row#6, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .width : 'expand
+    .font.color : .theme_color#(ui-theme, 'font_color)
+    .margin : (.top : 32.px, .bottom : 16.px)
+    .align : (.horizontal : 'space_around, .vertical : 'center)
+    .background : .theme_color#(ui-theme, 'page)
+    .border : (.style : 'solid, .size : 0.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 0.px, .right : 0.px, .left : 0.px, .bottom : 0.px)
+    .column#(button#'cancel)
+        .row#(1, text#'label)       
+    .column#(button#'edit_client)
+        .row#(1, text#'label)
+
+/row#(_, text_field#_, column#1, layout#1, form#'edit_client, row#6, row#i, container#(authify-current_client[]), column#i, page#'client_info, layout#(ui#authify))
+    .width : 'expand
+    .height : 40.px
+    .background : .theme_color#(ui-theme, 'container)
+    .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 6.px, .right : 20.px, .left : 20.px, .bottom : 6.px)
+    .margin.top : 10.px
+
+/row#(_, text#_, column#1, layout#1, form#'edit_client, row#6, row#i, container#(authify-current_client[]), column#i, page#'client_info, layout#(ui#authify))
+    .margin : (.top : 10.px, .bottom : 10.px)
+    .font : (.size : 16.px)
+
+.column#(button#_, row#7, column#1, layout#1, form#'edit_client, row#6, row#i, container#(authify-current_client), column#i, page#'client_info, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .border.radius : 12.px
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 10.px, .left : 10.px)
+
+    
+
+.column#(i, page#'client_overview, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+    -- .padding : (.top : 3.percent, .right : 3.percent, .left : 3.percent, .3.percent)
+    .row#(1, container#'client_header)
+        .width : 'expand
+        .height : 7.percent
+        .background : .theme_color#(ui-theme, 'container)
+        .padding : (.top : 20.px, .right : 30.px, .left : 30.px, .bottom : 20.px)
+        .align : (.horizontal : 'space_between)
+        -- .border.radius : 20.px
+        .column#(1, container#'current_client_parent)
+            .width : 'expand
+            .height : 'expand
+            /row#(i, container#(authify-current_client))
+                .row#(1, text#'clientname)
+                    .font : (.size : 32.px, .weight : 600, .color : .theme_color#(ui-theme, 'font_color))
+                    .letter_spacing : 1.px
+                    .margin : (.bottom : 10.px)
+                .row#(2, text#'description)
+                .font : (.size : 20.px, .color : .color#'light_grey)
+        .column#2
+            .align : (.vertical : 'center, .horizontal : 'space_around)
+            .font.size : 20.px
+            .height : 'expand
+            .cursor : 'pointer
+            .width : 30.percent
+            .column#(button#'add_project)
+                .row#(text#'label)
+            .column#(button#'client_info)
+                .row#(text#'label)
+            .column#(button#'delete_client)
+                .row#(text#'label)
+    .row#2
+        .width : 'expand
+        .height : 'expand
+        .margin : (.top : 20.px)
+        .padding : (.top : 2.percent , .left : 2.percent, .right : 2.percent, .bottom : 2.percent)
+        .layout#(container#('project_parent))
+            .align : (.horizontal : 'space_around)
+            .width : 'expand
+            .height : 'expand
+
+            .scrollable.vertical? : 'true
+            /row#(i, container#(authify-all_projects))
+                .width : 'expand
+                .height : 200.px
+                .layout#1
+                    .font.size : 14.px
+                    .width : 'expand
+                    -- .height : 'expand
+                    .padding : (.top : 20.px, .bottom : 20.px, .right : 40.px, .left : 40.px)
+                    .margin : (.top : 10.px, .bottom : 10.px, .right : 10.px, .left : 10.px)
+                    .background : .theme_color#(ui-theme, 'container)
+                    .border.radius : 10.px                
+                    .column#1
+                        .width : 'expand
+                        .row#(1, 'heading)
+                            .width : 'expand
+                            .align : (.horizontal : 'space_between)
+                            .column#(1, text#'name)
+                                .font.size : 20.px
+                        .row#2
+                            .width : 'expand
+                            .padding : (.top : 13.px, .right : 2.px, .left : 10.px, .bottom : 13.px)
+                            .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'page), .radius : 10.px)
+                            .align : (.vertical : 'center)
+                            .background : .theme_color#(ui-theme, 'page)
+                            .font : (.color : .theme_color#(ui-theme, 'font_color), size : 16.px)
+                            .align : (.horizontal : 'space_around)
+                            ||(.hovered?)
+                                .border.color : .theme_color#(ui-theme, 'button)
+                                .background : .theme_color#(ui-theme, 'container)
+                            .column#1
+                                .width : 80.percent
+                                .border.right : (.style : 'solid, .size : 2.px, .color : .theme_color#(ui-theme, 'border))
+                                .column#(1, text#'access_token)
+                                    .width : 50.percent
+                            /column#(i, icon#icon_copy_regenerate)
+                                .width : 20.px
+                                .height : 20.px
+                                .cursor : 'pointer
+            
+                        .row#3
+                            .width : 'expand
+                            .align : (.vertical : 'center)
+                            .column#(1, text#'status)
+                                .padding : (.top : 5.px, .right : 8.px, .left : 8.px, .bottom : 5.px)
+                                .border : (.radius : 10.px)
+                                -- .background : .theme_color#(ui-theme, 'page)
+                                .margin : (.right : 5.px)
+                                ||(.container.key.is_valid)
+                                .background : .color#'activity_color1
+                                ||!(.container.key.is_valid)
+                                    .background : .color#'activity_color3
+                            .column#(2, text#'date)    
+                                .padding : (.top : 10.px, .right : 10.px, .left : 10.px, .bottom : 10.px)
+                                .background : .theme_color#(ui-theme, 'page)
+                                .border : (.style : 'solid, .size : 2.px, .color : .theme_color#(ui-theme, 'page), .radius : 10.px)
+                    .column#2
+                        .width : 50.px
+                        .align : (.vertical : 'start, .horizontal : 'center)
+                        .column#(1, icon#'info)
+                            .width : 20.px
+                            .cursor : 'pointer
+                --         .column#(1, text#'menu)
+                --             .font.size : 24.px
+                --             ||.hovered?
+                --                 .row.layout#2.visible? : 'true
+                -- .layout#2
+                --     ||.hovered?
+                --         .row.layout#2.visible? : 'true
+                --     .width : 100.px
+                --     .visible? : 'false
+                --     .layout_reference : .row.layout#1
+                --     .align : (.vertical : 'center, .horizontal : 'center)
+                --     .edge.right : .row.layout#1.edge.right
+                --     .edge.top : .row.layout#1.edge.top
+                --     .column#(1, box#'edit_project)
+                --         .align : (.horizontal : 'center)
+                --         .width : 100.px
+                --         .height : 70.px
+                --         .padding : (.top : 10.px)
+                --         .background : .theme_color#(ui-theme, 'page)
+                --         .font.color : .theme_color#(ui-theme, 'font_color)
+                --         .row#(1, text#'info)  
+
+    .row#3
+        .layout#(1, form#'add_project)
+    .row#4
+        .layout#(1, alert#'redirection_alert)
+            ||(.page.is_alert_open?)
+                .visible? : 'true
+            ||!(.page.is_alert_open?)
+                .visible? : 'false
+            .width : 'expand
+            .height : 100.percent
+            .layout_reference : .layout#(ui#authify)
+            -- .visible? : 'false
+            .background : .color#'bg_black
+            .align : (.horizontal : 'center)
+            .row#1
+                .width : 550.px
+                .padding : (.top : 20.px, .right : 20.px, .left : 20.px, .bottom : 20.px)
+                .margin : (.top : 50.px)
+                .border : (.radius : 30.px)
+                .background : .theme_color#(ui-theme, 'container)
+                .font : (.color : .theme_color#(ui-theme, 'font_color))
+                .row#(1, text#'message1)
+                    .font.size : 18.px 
+                .row#(2, text#'message2)
+                    .font.size : 20.px
+                .row#(3, text#'message3)
+                .row#4
+                    .width : 'expand
+                    .align : (.horizontal : 'space_around)
+                    .column#(1, button#'cancel)
+                        .row#(1, text#'label)
+                    .column#(2, button#'confirm)
+                        .width : 60.px
+                        .align : (.horizontal : 'center)
+                        .row#(1, text#'label)
+    .row#5
+        .layout#(1, form#'delete_client)
+
+
+                    
+
+
+.layout#(1, form#'add_project, row#3, column#i, page#'client_overview, layout#(ui#authify))
+    ||(.ui.open_add_project_form?)
+        .visible? : 'true
+    ||!(.ui.open_add_project_form?)
+        .visible? : 'false
+    .width : 'expand
+    .height : 100.percent
+    .layout_reference : .layout#(ui#authify)
+    .background : .color#'bg_black
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .column#1
+        .width : 30.percent
+        .padding : (.top : 32.px, .right : 10.px, .left : 16.px, .bottom : 32.px)
+        .border.radius : 12.px
+        .background : .theme_color#(ui-theme, 'page)
+        .row#(1, text#'name_label)
+        .row#(2, text_field#'name)
+        .row#(3, text#'description_label)
+        .row#(4, text_area#'description)
+            .height : 100.px
+            .width : 'expand
+            .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+            .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+        .row#(5, text#'scope_label)
+        .row#(6, text_field#'scope)
+        
+        .row#7
+
+            .margin : (.top : 20.px, .left : 10.px)
+            .column#(image#'check_box)
+                .visible? : .form.tick_enabled?
+            .column#(image#'unchecked)
+                .visible? : !(.form.tick_enabled?)
+            .column#(text#'auto_label)
+                .margin.left : 10.px
+        .row#8
+            .width : 'expand
+            .font.color : .theme_color#(ui-theme, 'font_color)
+            .margin : (.top : 16.px, .bottom : 16.px)
+            .align : (.horizontal : 'space_around, .vertical : 'center)
+            .column#(button#'cancel)
+                .row#(1, text#'label)       
+            .column#(button#'add_project)
+                .row#(1, text#'label)            
+
+.column#(image#_, row#7, column#1, layout#1, form#'add_project, row#3, column#i, page#'client_overview, layout#(ui#authify))
+    .width : 20.px
+    .height : 20.px
+    .cursor : 'pointer
+
+
+
+.row#(_, text#_, column#1, box#'edit_project, *, layout#(ui#authify))
+    .margin : (.bottom : 10.px)
+    .cursor : 'pointer
+    
+-- -- /column#(_, *, row#2, , layout#1, row#i, container#(authify-all_projects), layout#(container#(project_parent)), *, layout#(ui#authify))
+
+
+    
+.row#(_, *, layout#1, row#i, container#(authify-all_projects), layout#(container#(project_parent)), *, layout#(ui#authify))
+    .margin : (.top : 20.px)
+
+-- /column#(_, text#_, row#4, box#'scope_list, *, layout#(ui#authify))
+--     .background : .theme_color#(ui-theme, 'button)
+--     .font.color : .theme_color#(ui-theme, 'font_color)
+--     .border : (.style : 'solid, .size : 0.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+--     .padding : (.top : 6.px, .right : 10.px, .left : 10.px, .bottom : 6.px)
+--     .margin : (.right : 4.px, .left : 4.px)
+
+
+-- -- text inside form 
+/row#(_, text#_, column#1, layout#1, form#'add_project, row#3, column#i, page#'client_overview, layout#(ui#authify))
+    .margin : (.top : 20.px, .bottom : 20.px)
+
+
+-- -- text feild inside form 
+/row#(_, text_field#_, , column#1, layout#1, form#'add_project, row#3, column#i, page#'client_overview, layout#(ui#authify))
+    .width : 'expand
+    .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+
+-- -- button inside form
+/column#(button#_, row#8, column#1, layout#1, form#'add_project, row#3, column#i, page#'client_overview, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .border.radius : 12.px
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 10.px, .left : 10.px)
+
+.column#(button#_, column#2, row#1, container#'client_header, column#i , page#'client_overview, layout#(ui#authify))
+    .margin : (.left : 10.px, .right : 10.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 12.px)
+    .padding : (.top : 10.px, .left : 15.px, .bottom : 10.px, .right : 15.px)
+    .cursor : 'pointer
+    .background : .theme_color#(ui-theme, 'button)
+    .font.size : 18.px
+    
+---- alert
+.column#(_, button#_, row#4, row#1, layout#1, alert#'redirection_alert, row#4, *, layout#(ui#authify))
+    .padding : (.top : 10.px, .right : 10.px, .left : 10.px, .bottom : 10.px)
+    .border : (.radius : 20.px)
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .margin : (.top : 15.px)
+
+.row#(_, *, row#1, layout#1, alert#'redirection_alert, *, layout#(ui#authify))
+    .margin : (.top : 15.px)
+
+.layout#(1, form#'delete_client, row#5, column#i, page#'client_overview, layout#(ui#authify))
+    ||(.page.open_delete_client_form?)
+        .visible? : 'true
+    ||!(.page.open_delete_client_form?)
+        .visible? : 'false
+    .width : 'expand
+    .height : 100.percent
+    .layout_reference : .layout#(ui#authify)
+    .background : .color#'bg_black
+    .align : (.horizontal : 'center)
+    .column#1
+        -- .width : 22.percent
+        .padding : (.top : 32.px, .right : 30.px, .left : 30.px, .bottom : 32.px)
+        .border.radius : 12.px
+        .background : .theme_color#(ui-theme, 'page)
+        .align.horizontal : 'center
+        .margin : (.top : 60.px)
+        .row#(1, text#'confirmation_msg)
+            .font.size : 25.px
+        .row#2
+            .width : 'expand
+            .align.horizontal : 'space_around
+            .column#(button#'cancel)
+                .width : 100.px
+                .row#(text#'cancel_label)
+            .column#(button#'delete)
+                .width : 100.px
+                .row#(text#'delete_label)
+            
+/column#(button#_, row#2, column#1, layout#1, form#'delete_client, row#5, column#i, *, page#'client_overview, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .border.radius : 12.px
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 10.px, .left : 10.px)
+    .margin.top : 30.px 
+------------------------------------------
+
+
+/column#(i, page#'clients, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false   
+    .padding : (.left : 2.percent, .top : 3.percent, .right : 2.percent)
+    .layout#1
+        .width : 'expand
+        .height : 'expand
+        .row#1
+            .width : 'expand 
+            .height : 7.percent
+            .align : (.horizontal : 'space_between, .vertical : 'center)
+            .padding : (.left : 1.percent, .right : 1.px)
+            .column#1
+                .row#(1, text#'clients)
+                    .font : (.color : .theme_color#(ui-theme, 'font_color), .weight : 600, .size : 35.px)
+                .row#(2, text#'client_description)
+                    .font : (.size : 15.px, .color : .color#'light_grey)
+                    .margin.top : 5.px
+            .column#(2, button#'add_new_client)
+                .cursor : 'pointer
+                .padding : (.top : 10.px, .left : 10.px, .right : 10.px, .bottom : 10.px)
+                .border.radius : 10.px
+                .background : .theme_color#(ui-theme, 'button)
+                .row#(1, text#'add_new_client)
+                    .font.color : .theme_color#(ui-theme, 'font_color)
+        .row#2
+            .width : 'expand
+            .height : 93.percent
+            .margin : (.top : 20.px , .bottom : 10.px)
+            .border.radius : 10.px
+            .wrap? : 'true
+            .padding : (.left : 10.px, .right : 5.px, .bottom : 10.px, .top : 10.px)
+            .align : (.vertical : 'start)
+            .scrollable.vertical? : 'true
+            /column#(i, container#(authify-all_clients))
+                .width : 350.px
+                .height : 170.px
+                .padding : (.top : 5.px, .left : 20.px, .right : 12.px, .bottom : 20.px)
+                .margin : (.top : 20.px, .left : 10.px, .right : 10.px, .bottom : 20.px)
+                -- .shadow : (.xoffset : 0.px, .yoffset : 0.px, .blur : 2.px, .color : .color#'bg_black)
+                .cursor : 'pointer
+                .font.size : 16.px
+                .background : .theme_color#(ui-theme, 'container)
+                .border.radius : 20.px
+                .row#(1, text#'name)
+                    .height : 30.px
+                    .font : (.weight : 600, .size : 24.px)
+                .row#(2, text#'description)
+                    .height : 30.px
+                    .font.color : .theme_color#(ui-theme, 'font_color)
+                .row#3
+                    .width : 90.percent
+                    .height : 1.px
+                    .background : .color#'light_grey
+                .row#4
+                    .height : 30.px
+                    .align.horizontal : 'space_between
+                    .width : 90.percent
+                    .column#(1, button#'view)
+                        .font.color : .theme_color#(ui-theme, 'button)
+                        .row#(1, text#'label)
+    .layout#(form#'add_client)
+        
+
+.layout#(form#'add_client, column#i, page#'clients, layout#(ui#authify))
+    .width : 100.percent
+    .height : 100.percent
+    ||(.ui.open_add_client_form?)
+        .visible? : 'true
+    ||!(.ui.open_add_client_form?)
+        .visible? : 'false
+    .layout_reference : .layout#(ui#authify)
+    .background : .color#'bg_black
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .column#1
+        .width : 30.percent
+        .padding : (.top : 32.px, .right : 20.px, .left : 20.px, .bottom : 32.px)
+        .border.radius : 12.px
+        .background : .theme_color#(ui-theme, 'page)
+        .row#(1, text#'name_label)
+        .row#(2, text_field#'name)
+        .row#(3, text#'description_label)
+        .row#(4, text_area#'description)
+            .width : 'expand
+            .background : .theme_color#(ui-theme, 'container)
+            .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+            .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+            .height : 150.px
+            .align : (.horizontal : 'left, .vertical : 'start)
+        .row#(5, text#'client_id_label)
+        .row#(6, text_field#'client_id)
+        .row#(7, text#'client_secret_label)
+        .row#(8, text_field#'client_secret)  
+        .row#9
+            .width : 'expand
+            -- .height : 40.px
+            .background : .theme_color#(ui-theme, 'container)
+            .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+            .padding : (.top : 6.px, .right : 10.px, .left : 10.px, .bottom : 6.px)
+            .align : (.horizontal : 'space_around, .vertical : 'center)
+            .margin : (.top : 25.px, .bottom : 15.px)
+            .column#(1, icon#'info)
+                .width : 20.px
+                .height : 20.px
+            .column#2
+                .align : (.vertical : 'center)
+                .width : 90.percent
+                .row#(1, text#'message1)
+                .row#(2, text#'message2)
+                    .margin : (.top : 10.px, .bottom : 10.px)
+                    .font : (.weight : 700)
+        .row#13
+            
+            
+ 
+/row#(_, *, column#i, container#(authify-all_clients), row#2, layout#1, column#i, page#'clients, layout#(ui#authify))
+    .margin.top : 15.px
+
+-- text inside form 
+/row#(_, text#_, column#1, layout#(form#'add_client), column#i, page#'clients, layout#(ui#authify))
+    .margin : (.top : 16.px, .bottom : 16.px)
+
+
+-- -- text feild inside form 
+/row#(_, text_field#_, column#1, layout#(form#'add_client), column#i, page#'clients, layout#(ui#authify))
+    .width : 'expand
+    .height : 40.px
+    .background : .theme_color#(ui-theme, 'container)
+    .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 6.px, .right : 20.px, .left : 20.px, .bottom : 6.px)
+
+-- button inside form
+/column#(button#_, row#13, column#1, layout#(form#'add_client), column#i, page#'clients, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .border.radius : 12.px
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 10.px, .left : 10.px)
+
+.row#(13, column#1, layout#(form#'add_client), column#i, page#'clients, layout#(ui#authify))
+    .width : 'expand
+    .font.color : .theme_color#(ui-theme, 'font_color)
+    .margin : (.top : 32.px, .bottom : 16.px)
+    .align : (.horizontal : 'space_around, .vertical : 'center)
+    .background : .theme_color#(ui-theme, 'page)
+    .border : (.style : 'solid, .size : 0.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 0.px, .right : 0.px, .left : 0.px, .bottom : 0.px)
+    -- .column#(button#'abc)
+    --     .row#(1, text#'label) 
+    .column#(button#'cancel)
+        .row#(1, text#'label)       
+    .column#(button#'add)
+        .row#(1, text#'label)
+------------------------------------------
+column#(i, page#'dashboard, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+
+    .padding : (.top : 3.percent, .bottom : 3.percent, .right : 3.percent, .left : 3.percent)
+    .scrollable.vertical? : 'true
+    .row#(1, container#'header_dashboard)
+    .row#(2, container#'info_parent)
+        .width : 'expand
+        .height : 20.percent
+        /row#(i, container#(authify-all_dashboard_info))
+    .row#3 
+    .row#4
+
+
+.row#(1, container#'header_dashboard, column#(i, page#'dashboard, layout#(ui#authify)))
+    .width : 'expand
+    .height : 12.percent
+    .align : (.horizontal : 'space_between)
+    
+    .column#1               
+        .height : 'expand
+        .row#(1, text#'dashboardheading)
+            .font : .font#'puvi(.size : 35.px, .weight : 600)
+        .row#(2, text#'subtitle)
+            .font : .font#'puvi(.color : .color#'light_grey, .size : 15.px)
+            .margin.top : 5.px
+    -- .column#2
+    --     .padding : (.top : 5.px, .right : 5.px, .left : 5.px, .bottom : 5.px)
+    --     .border.radius : 5.px
+    --     -- .border : (.style : 'solid, .size : 1.px, .color : .color#'white\
+    --     .background : .theme_color#(ui-theme, 'container)
+        -- .row#(1, icon#'sun)
+        --     .width : 30.px
+        --     .height : 30.px
+        --     .cursor : 'pointer
+
+/row#(i, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard, layout#(ui#authify)))
+    .width : 'expand
+    .height : 'expand
+    .align : (.horizontal : 'space_between, .vertical : 'center)
+    .font.color : .color#'black
+    .column#1
+        .margin.left : 1.percent
+        .row#1
+            .column#1              
+                .row#(1, image#'contact_icon)  
+                    .height : 45.px
+                    .width : 45.px
+            .column#(2, image#'rise)  
+        .row#(2, text#'total_clients)
+        .row#(3, text#'total_clients_title)
+    .column#2
+        .row#1     
+            .column#1
+                .column#(1, image#'project_icon)  
+                    .height : 38.px
+                    .width : 38.px
+
+            .column#(2, image#'rise)
+                
+        .row#(2, text#total_projects) 
+        .row#(3, text#'total_projects_title)
+        
+    .column#3
+        .row#1
+            .column#1
+                .column#(1, image#'valid_token)  
+                    .height : 40.px
+                    .width : 40.px
+            .column#(2, image#'rise)
+                
+
+        .row#(2, text#valid_tokens)
+            
+        .row#(3, text#'valid_tokens_title)
+        
+    .column#4
+        .margin.right : 1.percent
+        .row#1
+            .column#1
+                .column#(1, image#'expired_token)  
+                    .height : 40.px
+                    .width : 40.px
+            .column#(2, image#'rise)
+                
+
+        .row#(2, text#expired_tokens)
+        .row#(3, text#'expired_tokens_title)
+
+.row#(3, column#(i, page#'dashboard, layout#(ui#authify)))
+    .margin.top : 2.percent
+    .height : 55.percent
+    .width : 'expand
+    
+    .align.horizontal : 'space_between
+    .column#('token_activity, container#'token_activity)
+        .row#(1, text#'heading) 
+        .row#2
+            .width : 'expand
+            .height : 75.percent
+            .margin.top : 5.percent
+            .row#1
+                .margin.left : 5.percent
+                .padding : (.left : 2.percent, .right : 2.percent)
+                .width : 90.percent
+                .height : 90.percent
+                .border.left : (.style : 'solid, .size : 1.px, .color : .color#'light_grey)
+                .border.bottom : (.style : 'solid, .size : 1.px, .color : .color#'light_grey)
+                .align.horizontal : 'space_between
+                
+                /column#(i, container#(authify-all_week_activity)) 
+                    .column#1 
+                        .row#1
+                            .height : .container.key.up_created.percent
+                        .row#2
+                            .height : .container.key.created.percent
+
+                                
+                    .column#2                      
+                        .row#1
+                            .height : .container.key.up_regenerated.percent
+                        .row#2
+                            .height : .container.key.regenerated.percent 
+                            
+                            
+                    .column#3               
+                        .row#1
+                            .height : .container.key.up_deleted.percent
+                        .row#2
+                            .height : .container.key.deleted.percent
+                    
+                            
+        
+            .row#2
+                .margin.left : 5.percent
+                .padding : (.left : 2.percent, .right : 2.percent)
+                .width : 90.percent
+                .height : 'expand 
+
+                -- .background : .color#'black
+                .align.horizontal : 'space_between
+                .column#(1, text#1)
+                .column#(2, text#2)
+                .column#(3, text#3)
+                .column#(4, text#4)
+                .column#(5, text#5)
+                .column#(6, text#6)
+                .column#(7, text#7)
+
+        .row#3
+            .width : 'expand
+            .height : 'expand
+            .align : (.horizontal : 'center, .vertical : 'center)
+           
+            .column#1
+                .column#1
+                    .background : .color#'activity_color1
+                .column#(2, text#8)
+                    .font.color : .color#'activity_color1
+            .column#2
+                .column#1
+                    .background : .color#'activity_color2
+                .column#(2, text#9)
+                    .font.color : .color#'activity_color2
+            .column#3
+                .column#1
+                    .background : .color#'activity_color3
+                .column#(2, text#10)
+                    .font.color : .color#'activity_color3
+
+
+
+    .column#('token_status, container#'token_status)
+        .row#(1, text#'heading) 
+        .row#2
+            .height : 'expand
+            .width : 'expand 
+            .column#1   
+                .visible? : !(.ui#authify.no_project)  
+                .height : 'expand
+                .width : 'expand   
+                .align : (.horizontal : 'center, .vertical : 'center)     
+                .column#'valid_text
+                    .margin : (.right : 3.percent, .bottom : 25.percent)
+                    .font.color : .color#'activity_color1
+                    .column#(1, text#'valid)
+                    .column#(2, text#'valid_tokens)
+                    .column#(3, text#'percentage1)
+
+                .column#'chart
+                    .height : 64.percent
+                    .width : 38.percent
+                    .border.radius : 50.percent                    
+                    .column#'valid
+                        .height : 'expand
+                        .width : .ui#authify.valid_percentage.percent
+                        .background : .color#'activity_color1        
+                    .column#('expired)
+                        .height : 'expand
+                        .width : .ui#authify.expired_percentage.percent
+                        .background : .color#'activity_color3
+
+                .column#'expired_text
+                    .margin : (.left : 3.percent, .top : 25.percent)
+                    .font.color : .color#'activity_color3
+                    .column#(1, text#'expired)
+                    .column#(2, text#'expired_tokens)
+                    .column#(3, text#'percentage2)
+            .column#2 
+                .visible? : .ui#authify.no_project
+                .height : 'expand
+                .width : 'expand   
+                .align : (.horizontal : 'center, .vertical : 'center)     
+                .column#(1, text#no_data)
+
+
+.row#(4, column#(i, page#'dashboard, layout#(ui#authify)))
+    .margin.top : 3.percent
+    .height : 58.percent
+    .width : 'expand
+    .align.horizontal : 'space_between
+    .column#('project_per_client, container#'project_per_client)
+        
+        .row#(1, text#'heading) 
+        .row#2
+            .scrollable.vertical? : 'true
+            .width : 'expand
+            .height : 'expand
+            .padding : (.top : 3.percent, .bottom : 1.percent)
+            /row#(i, container#(authify-all_clients))
+                .height : 17.percent
+                .width : 'expand
+                .margin.top : 3.percent
+                .align : (.vertical : 'center, .horizontal : 'space_between)
+                .padding : (.right : 2.percent, .left : 2.percent)
+                .border : (.style : 'solid, .size : 1.px, .color : .color#'border_color, .radius : 5.px)
+                .column#1    
+                    .align : (.vertical : 'center)    
+                    .column#1
+                        .background : .theme_color#(ui-theme, 'border)
+                        .width : 30.px
+                        .padding : (.top : 3.px, .bottom : 3.px, .right : 1.px, left : 1.px)
+                        .border.radius : 7.px
+                        .align : (.vertical : 'center, .horizontal : 'center)
+                        .margin.right : 10.px
+                        .row#(1, image#'profile)
+                            .width : 20.px
+                    .column#(2, text#'name)
+                .column#2                        
+                    .column#(1, text#'project_count)
+                        .font : (.weight : 600)
+                    .column#(2, text#'projects)
+                        .font : (.color : .color#'light_grey)
+    .column#('recent_activity, container#'recent_activity)
+        .row#1
+            .margin.bottom : 5.percent
+            .column#(1, text#'heading) 
+                .font : (.weight : 800, .size : 20.px)
+            .column#(2, text#'view_all) 
+                .font : (.color : .color#'sky_blue, .size : 15.px)
+                .cursor : 'pointer
+        .row#(2, container#'log_parent)
+            .width : 'expand
+            .height : 'expand
+            /row#(i, container#(authify-all_recent_activity))
+                .width : 'expand
+                .height : 20.percent
+                .border.bottom : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border))
+                .padding : (.top : 3.percent, .bottom : 3.percent, .right : 3.percent, .left : 3.percent)
+                .align : (.horizontal : 'space_between, .vertical : 'center)
+                .column#1
+                    .align.vertical : 'center
+                    .column#1
+                        .background : .theme_color#(ui-theme, 'border)
+                        .padding : (.top : 3.px, .bottom : 3.px, .right : 3.px, .left : 3.px)
+                        .align : (.vertical : 'center, .horizontal : 'center)
+                        .width : 100.px
+                        .height : 30.px
+                        .margin.right : 10.px
+                        .border.radius : 5.px
+                        .column#(text#'action)
+                            .font : (size : 12.px)
+                    .column#(2, text#'details)
+                    
+                .column#(3, text#'time)
+                    .font : (.size : 14.px, .color : .color#'light_grey)
+                    .margin.left : 15.px
+                    
+
+/column#(_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    .border.radius : 10.px
+    .border : (.style : 'solid, .color : .theme_color#(ui-theme, 'border), .size : 1.px)
+    .height : 90.percent
+    .width : 23.percent
+    .padding : (.top : 25.px, .bottom : 25.px, .right : 25.px, .left : 25.px)
+    .cursor : 'pointer
+    .background : .theme_color#(ui-theme, 'container)
+    .font.color : .theme_color#(ui-theme, 'font_color)
+
+
+/row#(1, column#_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    .width : 'expand
+    .height : 50.px
+    .align : (.horizontal : 'space_between)
+
+/column#(_, row#1, column#_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    .height : 'expand
+    .width : 50.px    
+    .border.radius : 10.px
+   
+
+/column#(_, image#'rise, row#1, column#_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    .height : 30.px
+
+/row#(2, text#_, column#_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    .margin : (.top : 5.percent, .bottom : 3.percent)
+    .font : (.size : 25.px, .weight : 600)
+
+/column#(_, container#_, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .height : 'expand
+    .width : 49.percent
+    .background : .theme_color#(ui-theme, 'container)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border))
+    .border.radius : 10.px
+    .padding : (.top : 40.px, .bottom : 30.px, .right : 30.px, .left : 30.px)
+
+/row#(1, text#_, column#_, container#_, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .font : (.weight : 800, .size : 20.px)
+
+/column#(_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .width : 11.percent
+    .height : 'expand
+    .align.horizontal : 'space_between
+    
+
+/column#(_, column#_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .height : 'expand
+    .width : 28.percent 
+    
+/row#(_, column#_, column#_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .height : 'expand
+    .width : 'expand
+    .border.radius : 3.px
+    
+
+/row#(2, column#1, column#_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .background : .color#'activity_color1   
+
+/row#(2, column#2, column#_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .background : .color#'activity_color2
+
+/row#(2, column#3, column#_, container#(authify-all_week_activity), row#1, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .background : .color#'activity_color3
+
+/column#(_, text#_, row#2, row#2, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .height : 'expand
+    .width : 11.percent
+
+/column#(_, row#3, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .margin.right : 20.px
+
+
+
+/column#(1, column#_, row#3, column#'token_activity, container#'token_activity, row#3, column#(i, page#'dashboard), *, ui#authify)
+    .height : 16.px
+    .width : 16.px
+    .margin.right : 8.px
+
+
+/column#(_, container#_, row#4, column#(i, page#'dashboard), *, ui#authify)
+    .height : 'expand
+    .width : 49.percent
+    .background : .theme_color#(ui-theme, 'container)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border))
+    .border.radius : 10.px
+    .padding : (.top : 40.px, .bottom : 30.px, .right : 30.px, .left : 30.px)
+
+/row#(1, text#_, column#'project_per_client, container#_, row#4, column#(i, page#'dashboard), *, ui#authify)
+    .font : (.weight : 800, .size : 20.px)
+
+/row#(1, column#'recent_activity, container#_, row#4, column#(i, page#'dashboard), *, ui#authify)
+    .width : 'expand
+    .align : (.horizontal : 'space_between)
+
+
+
+-- -- -- -- -- ------------------------------------------
+
+
+
+
+
+
+
+/column#(_, row#_, container#(authify-all_dashboard_info), row#2, container#'info_parent, column#(i, page#'dashboard), *, ui#authify)
+    ||.hovered?     
+        .border.color : .theme_color#(ui-theme, 'button)
+    /pressed@_
+        .ui#authify.selected_category_ : "clients"
+
+    
+------------------------------------------
+
+
+
+-----------------
+
+/column#(i, page#'log, layout#(ui#authify))
+            
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+    .padding : (.left : 3.percent, .top : 2.percent, .right : 3.percent, .bottom : 3.percent)
+    .row#(1, container#'header_log)
+        .width : 'expand
+        .height : 10.percent
+        .align : (.horizontal : 'space_between, .vertical : 'center)
+        .row#(1, text#'title)
+            .font : (.size : 35.px, .weight : 600)
+        .row#(2, text#'subtitle)
+            .font : .font#'puvi(.color : .color#'light_grey, .size : 15.px)
+            .margin.top : 5.px
+
+    .row#2
+        .width : 'expand
+        .padding : (.top : 1.percent, .bottom : 1.percent, .right : 2.percent, .left : 2.percent)
+        .border : (.color : .color#'border_color, .size : 1.px, .style : 'solid)
+        .align : (.horizontal : 'space_between, .vertical : 'center)
+        .margin.top : 20.px
+        .column#(1, text#'action)  
+        .column#(2, text#'time)
+        .column#(3, text#'client_id)
+            
+        .column#(4, text#'project_id)     
+
+        
+
+
+    .row#(3, container#'log_parent)    
+        .width : 'expand
+        .scrollable.vertical? : 'true
+        .height : 'expand
+        .margin.top : 2.percent
+
+
+        /row#(i, container#(authify-all_log))
+            .width : 'expand
+            .align : (.horizontal : 'space_between, .vertical : 'center)
+            .column#(1, text#'action)               
+                .font.color : .theme_color#(ui-theme, 'button)
+    
+            .column#(2, text#'time)
+                
+            .column#(3, text#'client_id)
+                
+            .column#(4, text#'project_id)
+               
+
+/column#(text#_, row#_, *, row#1, column#(i, page#'log), *, ui#authify)
+    .width : 25.percent
+    .align : (.horizontal : 'center)
+
+/column#(text#_, row#_, *, row#1, container#'log_parent, row#2, column#(i, page#'log), *, ui#authify)
+    .width : 25.percent
+    .align : (.horizontal : 'center)
+
+/row#(_, *, row#3, container#'log_parent, column#(i, page#'log), *, layout#(ui#authify))
+    .width : 'expand
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 12.px, .left : 12.px)
+    .margin : (.bottom : 2.percent)
+    .background : .theme_color#(ui-theme, 'container)
+    .border : (.color : .color#'border_color, .size : 1.px, .style : 'solid)
+    -- .font.size : 16.px
+    -- .border.bottom : (.style : 'solid, .size : 1.px, .radius : 10.px , .theme_color#(ui-theme, 'border))
+
+/column#(_, text#_, row#_, *, row#3, container#'log_parent, column#(i, page#'log), *, layout#(ui#authify))
+    .width : 23.percent
+    .align : (.horizontal : 'center, .vertical : 'center)
+/column#(_, text#_, row#2, column#(i, page#'log), *, layout#(ui#authify))
+    .width : 23.percent
+    .align : (.horizontal : 'center, .vertical : 'center)
+
+/font#(.key :: 'puvi)
+    .family : .concat(["https://om-ui.lzstratus.com/fonts/", .key.to#'pascal, ".ttf"])
+
+.layout#(ui#authify)
+    .width : 'expand
+    .height : 'expand
+    .background : .theme_color#(ui-theme, 'sidebar)
+    .font : .font#'puvi
+    .font.color : .theme_color#(ui-theme, 'font_color)
+    .column#(1, aside#'side_bar)
+        .width : 15.percent
+        .height : 'expand
+        .border : (.style : 'solid, .color : .color#'black, .size : 2.px)
+    .background : .theme_color#(ui-theme, 'sidebar)
+    /column#(i, page#page_category_key)
+        .width : 85.percent
+        .height : 'expand
+        .background : .theme_color#(ui-theme, 'page)
+        .visible? : 'false
+    /layout#(i, auth_page#auth_action)
+        .width : 'expand
+        .height : 'expand
+        .visible? : 'false
+    
+------------------------------------------
+/column#(i, page#'project_info, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+    
+    /row#(i, container#(authify-current_project))
+        .width : 100.percent
+        .height : 100.percent
+        .padding : (.top : 5.px, .right : 25.px, .left : 25.px, .bottom : 5.px)
+        .row#1
+            .row#(1, button#'back)
+                .cursor : 'pointer
+                .row#(text#'label)
+            .row#2
+                .width : 'expand
+                .align : (.horizontal : 'space_between)
+                .margin.top : 20.px
+                .column#1
+                    .row#1
+                        .align : (.vertical : 'center)
+                        .column#(1, text#'project_name)
+                            .font : (.size : 30.px, .weight : 600)
+                        .column#(2, text#'status)
+                            .padding : (.top : 5.px , .left : 10.px, .bottom : 5.px, .right : 10.px)
+                            .margin : (.left : 20.px)
+                            .border.radius : 10.px
+                            ||(.container.key.is_valid)
+                                .background : .color#'activity_color1
+                            ||!(.container.key.is_valid)
+                                .background : .color#'activity_color3
+                    .row#(2, text#'project_description)
+                        .margin.top : 5.px
+                .column#2
+                    .column#(1, button#'edit_project)
+                        .row#(1, text#'label)
+                    .column#(2, button#'delete_project)
+                        .row#(1, text#'label)         
+        .row#2
+            .row#(1, text#'credentials)
+                .font : (.size : 26.px, .weight : 600)
+            .row#(2, text#access_label)
+            .row#(3, box#'access_token)  
+                .column#(1, text#'label)
+                    .width : 50.percent       
+                .column#(2, icon#'copy_access_token)
+                    .width : 20.px
+                    .row#(1, text#'label)
+                    .cursor : 'pointer
+            .row#(4, text#refresh_label)
+            .row#(5, box#'refresh_token)    
+                .column#(1, text#'label)
+                    .width : 50.percent       
+                .column#(2, icon#'copy_refresh_token)  
+                    .width : 20.px
+                    .row#(1, text#'label)
+                    .cursor : 'pointer
+            .row#(6, text#time_label)
+            .row#(7, box#'created_date)   
+                .row#(1, text#'label)              
+            .row#(8, text#'scope_label)
+            .row#(9, box#'scopes)
+                .row#(1, text#'label)
+        .layout#(4, form#'edit_project)
+    
+-- -- button inside header of project info
+/column#(_, button#_, column#2, row#2, row#1, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .margin : (.left : 10.px, .right : 10.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .padding : (.top : 10.px, .left : 15.px, .bottom : 10.px, .right : 15.px)
+    .cursor : 'pointer
+    .background : .theme_color#(ui-theme, 'button)
+
+-- all row inside container
+/row#(_, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .width : 'expand
+    .padding : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .margin : (.top : 20.px , .left : 20.px, .bottom : 20.px, .right : 20.px)
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .background : .theme_color#(ui-theme, 'container)
+
+-- -- all rows inside
+/row#(_, *, row#2, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .width : 'expand
+    .margin : (.bottom : 15.px)
+
+-- -- all boxes insdie 
+/row#(_, box#_, row#2, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .border : (.style : 'solid, .size : 1.px, .color : .theme_color#(ui-theme, 'border), .radius : 10.px)
+    .padding : (.top : 10.px , .left : 10.px, .bottom : 10.px, .right : 10.px)
+    .background : .theme_color#(ui-theme, 'page)
+    .align : (.horizontal : 'space_between)
+
+-- -- all text inside 
+/row#(_ , text#_, row#2, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .font : (.size : 16.px, .weight : 600)
+
+-- -- copy button
+/column#(_, button#_, row#_, box#_, row#2, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .font.color : .theme_color#(ui-theme, 'font_color)
+    .padding : (.top : 2.px, .bottom : 2.px, .right : 7.px, .left : 7.px)
+    .border.radius : 5.px
+    .cursor : 'pointer
+
+-- -- scope values
+-- /row#(_, box#_, row#3, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+--     .background : .theme_color#(ui-theme, 'button)
+--     .padding : (.top : 5.px, .right : 8.px, .left : 8.px, bottom : 5.px)
+--     .font.color : .theme_color#(ui-theme, 'font_color)
+--     .border.radius : 8.px
+
+
+/button#(_, *, layout#(ui#authify))
+    .cursor : 'pointer
+    .background : .theme_color#(ui-theme, 'button)
+
+-- ------------------------------------------
+
+.layout#(4, form#'edit_project, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    ||(.page.open_edit_project_form?)
+        .visible? : 'true
+    ||!(.page.open_edit_project_form?)
+        .visible? : 'false
+    .width : 'expand
+    .height : 100.percent
+    .layout_reference : .layout#(ui#authify)
+    .background : .color#'bg_black
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .column#1
+        .width : 30.percent
+        .padding : (.top : 32.px, .right : 10.px, .left : 16.px, .bottom : 32.px)
+        .border.radius : 12.px
+        .background : .theme_color#(ui-theme, 'page)
+        .row#(1, text#'name_label)
+        .row#(2, text_field#'name)
+        .row#(3, text#'description_label)
+        .row#(4, text_area#'description)
+            .height : 100.px
+            .width : 'expand
+            .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+            .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+        .row#(5, text#'scope_label)
+        .row#(6, text_field#'scope)
+        .row#7
+            .margin : (.top : 20.px, .left : 10.px)
+            .column#(image#'check_box)
+                .visible? : .form.tick_enabled?
+            .column#(image#'unchecked)
+                .visible? : !(.form.tick_enabled?)
+            .column#(text#'auto_label)
+                .margin.left : 10.px
+        .row#8
+            .width : 'expand
+            .font.color : .theme_color#(ui-theme, 'font_color)
+            .margin : (.top : 16.px, .bottom : 16.px)
+            .align : (.horizontal : 'space_around, .vertical : 'center)
+            .column#(button#'cancel)
+                .row#(1, text#'label)       
+            .column#(button#'edit_project)
+                .row#(1, text#'label)            
+
+.column#(image#_, row#7, column#1, layout#4, form#'edit_project, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .width : 20.px
+    .height : 20.px
+    .cursor : 'pointer
+
+-- text inside form 
+/row#(_, text#_, column#1, layout#4, form#'edit_project, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .margin : (.top : 20.px, .bottom : 20.px)
+    .font.size : 16.px
+
+
+-- -- text feild inside form 
+/row#(_, text_field#_, column#1, layout#4, form#'edit_project, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .width : 'expand
+    .border : (.style : 'solid, .size : 1.px, .radius : 10.px , .color : .theme_color#(ui-theme, 'border))
+    .padding : (.top : 12.px, .right : 20.px, .left : 20.px, .bottom : 12.px)
+
+-- -- button inside form
+/column#(button#_, row#8, column#1, layout#4, form#'edit_project, row#i, container#(authify-current_project), column#i, page#'project_info, layout#(ui#authify))
+    .background : .theme_color#(ui-theme, 'button)
+    .cursor : 'pointer
+    .border.radius : 12.px
+    .padding : (.top : 12.px, .bottom : 12.px, .right : 10.px, .left : 10.px)
+----------------------------------------
+
+.column#(1, aside#'side_bar, layout#(ui#authify))
+    .font.weight : 600
+    .row#5
+        .width : 100.percent
+        .padding : (.top : 20.px, .bottom : 20.px)
+        .align : .vertical : 'center
+        .row#(1, image#'logo)
+            .width : 60.percent
+            .margin : (.left : 20.px)
+            .height : 60.px
+            .cursor : 'pointer
+    /row#(i, main#main_key)
+        .width : 'expand
+        .cursor : 'pointer
+        .border.radius : 10.px
+        .padding : (.top : 20.px, .bottom : 20.px, .left : 20.px, .right : 20.px)
+        .row#(text#'val)
+    .row#6
+        .height : 'expand
+        .align : (.vertical : 'space_between)
+        .row#1
+        .row#2
+            .margin : (.left : 50.px, .bottom : 50.px)
+            .align : (.vertical : 'center)
+            .column#(1, text#1)
+            .column#(2, image#'om)
+                .width : 50.px
+                .height : 70.px
+                .margin : (.left : 20.px)
+
+
+/row#(i, main#main_key, column#1, aside#'side_bar, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.main.key))
+        .background : .color#'bg_blue
+        .font.color : .theme_color#(ui-theme, 'sidebar)
+    ||!(.ui.selected_category.is?(.main.key))
+        .background : .theme_color#(ui-theme, 'sidebar)
+        .font.color : .theme_color#(ui-theme, 'font_color)
+
+.row#(i, main#'clients, column#1, aside#'side_bar, layout#(ui#authify))
+    ||(.ui.selected_category.is?("client_overview")) .or? (.ui.selected_category.is?("client_info")) .or? (.ui.selected_category.is?("project_info"))
+        .background : .color#'bg_blue
+        .font.color : .theme_color#(ui-theme, 'sidebar)
+
+.row#(i, main#'clients, column#1, aside#'side_bar, layout#(ui#authify))
+    ||(.pressed?)
+        .column#(i, page#'clients, layout#(ui#authify)).visible?_ : 'true
+column#(i, page#'trash, layout#(ui#authify))
+    ||(.ui.selected_category.is?(.page.key))
+        .visible? : 'true
+    ||!(.ui.selected_category.is?(.page.key))
+        .visible? : 'false
+    
+    
+    .padding : (.top : 3.percent, .bottom : 3.percent, .right : 3.percent, .left : 3.percent)
+    .scrollable.vertical? : 'true 
+    .row#1
+    .row#(2, container#'all_deleted_clients_parent)
+        .width : 'expand
+        /row#(i, container#(authify-all_deleted_clients))
+            .column#1
+                .width : 30.percent
+                .column#1
+                    .row#(1, image#'icon)
+                .column#2
+                    .row#(1, text#'name)    
+                        .font : (.size : 24.px, .weight : 600)
+                    .row#(2, text#'client_id)
+                        .margin.top : 4.px
+                        .font : (.size : 12.px, .color : .color#'light_grey)
+    
+            .column#2
+                .column#(1, text#deleted_title)
+                .column#(2, text#deleted_date)
+            .column#3
+                .width : 30.percent
+                .align : (.horizontal : 'right, .vertical : 'center)
+                .column#(1, button#'restore_btn)  
+                    .border.color : .color#'light_grey
+                    .row#(1, text#'label)
+                        .font.color : .color#'grey
+                .column#(2, button#'delete_btn)
+                    .border.color : .color#'red
+                    .font.color : .color#'red
+                    .margin.left : 20.px
+                    .align.vertical : 'center
+                    .column#(1, image#'cross_button)
+                        .height : 15.px
+                    .column#(2, text#'label)
+   
+    .row#(3, container#'all_deleted_projects_parent)
+        .width : 'expand
+        /row#(i, container#(authify-all_deleted_projects))
+            .column#1
+                .width : 30.percent
+                .column#1
+                    .row#(1, image#'icon)
+                .column#2
+                    .row#(1, text#'name)    
+                        .font : (.size : 24.px, .weight : 600)
+                    .row#(2, text#'description)
+                        .margin.top : 4.px
+                        .font : (.size : 12.px, .color : .color#'light_grey)
+    
+            .column#2
+                -- .font.size : 1.px 
+                .column#(1, text#deleted_title)
+                .column#(2, text#deleted_date)
+            .column#3
+                .width : 30.percent
+                .align : (.horizontal : 'right, .vertical : 'center)
+                .column#(1, button#'restore_btn)  
+                    .border.color : .color#'light_grey
+                    .row#(1, text#'label)
+                        .font.color : .color#'grey
+                .column#(2, button#'delete_btn)
+                    .border.color : .color#'red
+                    .font.color : .color#'red
+                    .margin.left : 20.px
+                    .align.vertical : 'center
+                    .column#(1, image#'cross_button)
+                        .height : 15.px
+                    .column#(2, text#'label)
+        
+                
+
+.row#(1, column#(i, page#'trash, layout#(ui#authify)))
+    .width : 'expand
+    .height : 8.percent
+    .align : (.horizontal : 'space_between)
+    .column#1
+        .height : 'expand
+        .align.vertical : 'center
+        .row#(1, text#'trashheading)
+            .font : (.size : 35.px, .weight : 600)
+        .row#(2, text#'des)
+            .margin.top : 5.px
+            .font : (.color : .color#'light_grey, .size : 15.px)
+        -- .row#2
+        --     .font.color : .color#'light_grey
+        --     .margin.top : 3.px
+            -- .column#(1, text#'total_items)
+            -- 
+            -- .column#(1)
+    .column#(2, button#'clear_all)
+        .cursor : 'pointer
+        .padding : (.top : 10.px, .left : 10.px, .right : 10.px, .bottom : 10.px)
+        .border.radius : 10.px
+        .background : .color#'red
+        .row#(1, text#'label)
+            .font.color : .color#'white
+    
+    
+
+
+.row#(_, container#_, row#_, container#_, column#(i, page#'trash, layout#(ui#authify)))
+    .width : 'expand
+    .margin.top : 2.percent
+    .border.radius : 10.px
+    .border : (.style : 'solid, .color : .theme_color#(ui-theme, 'border), .size : 1.px)
+    .padding : (.top : 18.px, .bottom : 18.px, .right : 2.percent, .left : 25.px)
+    .background : .theme_color#(ui-theme, 'container)
+    .font.color : .theme_color#(ui-theme, 'font_color)
+    .align : (.horizontal : 'space_between, .vertical : 'center)
+
+.column#(1, column#1, row#_, container#_, row#_, container#_, column#(i, page#'trash, layout#(ui#authify)))
+    .width : 45.px
+    .height : 45.px
+    .background : .theme_color#(ui-theme, 'border)
+    .align : (.horizontal : 'center, .vertical : 'center)
+    .margin.right : 15.px
+    .border.radius : 5.px
+
+.column#(_, button#_, column#3, row#(_, container#_), row#(_, container#_), column#(i, page#'trash, layout#(ui#authify)))
+    .cursor : 'pointer
+    .padding : (.top : 10.px, .left : 10.px, .right : 10.px, .bottom : 10.px)
+    .border.radius : 10.px
+    .border : (.size : 1.px, .style : 'solid)
+    
+.row#(1, image#_, column#1, column#1, row#_, container#_, row#_, container#_, column#(i, page#'trash, layout#(ui#authify)))
+    .width : 28.px
+    .height : 28.px
+-- -- ------------------------------------------
+
+.authify := module
+    /dashboard_info#_ := index
+        .total_clients := number
+        .total_projects := number
+        .valid_tokens := number
+        .expired_tokens := number
+       
+    /week_activity#_ := index
+        .created := number
+        .up_created := number
+        .deleted := number
+        .up_deleted := number
+        .regenerated := number
+        .up_regenerated := number
+    /clients#_ := index
+        .id := number
+        .name := string 
+        .description := string   
+        .client_id := string
+        .client_secret := string
+        .project_count := number
+        /projects#_ := index
+            .project_id := number 
+            .name := string
+            .description := string
+            .auto_regeneration := boolean
+            .access_token := string
+            .is_valid := boolean
+            .refresh_token := string
+            .created_time := string
+            .scopes := string
+
+    /log#_ := index
+        .action := string
+        .time := string
+        .client_name := string
+        .project_name := string
+    /recent_activity#_ := index
+        .action := string
+        .time := string
+        .details := string
+        
+    
+    
+    /sample#_ := index
+        /client_trash#_ := index
+            .id := number
+            .name := string 
+            .client_id := string
+            .deleted_date := string
+           
+            .action|delete_client(.id :: number) = -client_trash
+            .action|restore_client(.id :: number) = -+client_trash               
+
+        .all_deleted_clients[] = .sample.client_trash[]
+
+    /project#_ := index
+        /project_trash#_ := index
+            .id := number
+            .name := string 
+            .project_id := number
+            .deleted_date := string
+            .description := string
+            
+            .action|delete_project(.id :: number) = -project_trash
+            .action|restore_project(.id :: number, .project_id :: number) = -+project_trash                
+        .all_deleted_projects[] = .project.project_trash[]
+    
+
+    .current_project_index := number(.default : 0)    
+    
+    .action|clear_all(.id :: number) = .authify.-sample
+    .all_sample[] = .authify.sample[]
+
+    .action|regenerate(.project_id :: number) = .authify.clients[]
+    .action|delete_project(.project_id :: number) = .authify.clients[1]
+
+    .action|add_sample(.client_trash[] :: []) = .authify.+sample 
+        .client_trash[] : []
+    
+    .action|edit_project(.name :: string, .description :: string, .auto_regeneration :: boolean, .project_id :: number, .scopes :: string) = .authify.clients[1]
+        
+    .action|add_deleted_client(.id :: number, .name :: string, .client_id :: string, .deleted_date :: string) = .authify.sample[1].+client_trash
+        .id : .id
+        .name : .name
+        .client_id : .client_id
+        .deleted_date : .deleted_date
+
+    .all_deleted_clients[](.current_page :: string) = .authify.sample[].all_deleted_clients[][].flatten[]
+    .all_deleted_projects[](.current_page :: string) = .authify.project[].all_deleted_projects[][].flatten[]
+
+    .all_week_activity[](.current_page :: string) = .authify.week_activity[]
+    .all_recent_activity[](.current_page :: string) = .authify.recent_activity[]
+    
+    .all_dashboard_info[](.current_page :: string) = .authify.dashboard_info[]
+
+    .action|move_to_trash(.id :: number) = .authify.clients[]
+
+    .action|edit_client(.id :: number, .name :: string, .description :: string) = .authify.clients[]
+
+    .all_log[](.current_page :: string) = .authify.log[]
+    .limited_log[] = .authify.log[]
+    .current_client[](.client_id :: number) = .authify.clients[.c#_, |(.c.id.is?(.client_id))]
+    
+    .all_clients[](.current_page :: string) = .authify.clients[]
+    
+    .all_projects[](.client_id :: number) = .authify.clients[1].projects[]
+    .current_project[](.project_id :: number) = .authify.clients[1].projects[]
+-- -- 
+
+    .action|add_client(.id :: number, .name :: string, .description :: string, .client_id :: string, .client_secret :: string, .project_count :: number) = .authify.+clients
+        .id : .id
+        .name : .name
+        .description : .description
+        .client_id : .client_id
+        .client_secret : .client_secret
+        .project_count : .project_count
+        .projects : []
+
+
+    .action|add_log(.action :: string, .time :: string, .client_name :: string, .project_name :: string) = .authify.+log
+        .action : .action
+        .time : .time
+        .client_name : .client_name
+        .project_name : .project_name
+
+    .action|add_project(.name :: string, .description :: string, .auto_regeneration :: boolean, .access_token :: string, .refresh_token :: string, .created_time :: string, .scope :: string, .client_id :: number, .is_valid :: boolean) = .authify.clients[1].+projects       
+        .project_id : 0
+        .name : .name
+        .description : .description 
+        .auto_regeneration : .auto_regeneration
+        .access_token : .access_token 
+        .created_time : .created_time
+        .refresh_token : .refresh_token
+        .is_valid : .is_valid
+        .scopes : ""
+        -- .scope_list : []
+
+    
+/ui#(key :: authify)
+
+.system.start@_
+    -- .debug_print
+    --     "Outside"
+    +authify
+        -- .current_added_project_id : 0
+        .clients[] : []
+        .log[] : []
+        .sample[] : []
+        .project[] : []
+        .recent_activity : []
+
+        .week_activity[] : []
+        .dashboard_info[] : []
+        .success@_
+            .authify.+sample(.client_trash[] : [])
+            .authify.+project(.project_trash[] : [])
+           
+        -- .success@_ 
+        --     .authify.+clients(.id : 2, .name : "Testing", .description : "Testing the client", .client_id : "1000.ERTYUIOSCVU", .client_secret : "WESRDTGYUIHJKLJGVC", .projects[] : [])
+        --     .success@_
+        --         .clients+projects(.name : "s", .description : "a", .access_token : "d", .refresh_token : "ad", .auto_regeneration : 'true, .created_time : "22", .scope_list : [])
+
+    --         .debug_print(.clients[])
+                -- "inside"
+                
+    .ui#authify.visible?_ : 'true
+

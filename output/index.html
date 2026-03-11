@@ -1,0 +1,3000 @@
+<html>
+<head>
+<title> Om - authify</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/favicon_io/site.webmanifest">
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+<link href="/css/authify.css" rel="stylesheet" type="text/css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="authify app">
+
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill-delta-to-html@0.12.1/dist/browser/QuillDeltaToHtmlConverter.bundle.min.js"></script>
+</head>
+<body>
+<div id="layout_275" class="layout authify horizontal_container" onload_ = "f_Layout275">
+<div id="ui_authify1" class="object ui authify widget_container" onload_ = "f_UiAuthify1">
+<div id="column_276" class="column side_bar vertical_container">
+
+<div id="aside_side_bar2" class="object aside side_bar widget_container" onload_ = "f_AsideSideBar2">
+
+<div id="row_277" class="row vertical_container">
+
+<div id="row_278" class="row logo horizontal_container">
+
+<img id="image_4" class="object image logo widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/logo.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_279" class="row clients vertical_container" onload_ = "f_Row279">
+
+<div id="main_clients5" class="object main clients widget_container" role="button" tabindex="0"  onload_ = "f_MainClients5">
+
+<div id="row_280" class="row val horizontal_container">
+
+<pre id="text_6" class="object text val widget_container" onload_ = "f_Text6"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_281" class="row dashboard vertical_container" onload_ = "f_Row281">
+
+<div id="main_dashboard7" class="object main dashboard widget_container" role="button" tabindex="0"  onload_ = "f_MainDashboard7">
+
+<div id="row_282" class="row val horizontal_container">
+
+<pre id="text_8" class="object text val widget_container" onload_ = "f_Text8"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_283" class="row trash vertical_container" onload_ = "f_Row283">
+
+<div id="main_trash9" class="object main trash widget_container" role="button" tabindex="0"  onload_ = "f_MainTrash9">
+
+<div id="row_284" class="row val horizontal_container">
+
+<pre id="text_10" class="object text val widget_container" onload_ = "f_Text10"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_285" class="row log vertical_container" onload_ = "f_Row285">
+
+<div id="main_log11" class="object main log widget_container" role="button" tabindex="0"  onload_ = "f_MainLog11">
+
+<div id="row_286" class="row val horizontal_container">
+
+<pre id="text_12" class="object text val widget_container" onload_ = "f_Text12"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_287" class="row vertical_container">
+
+<div id="row_288" class="row horizontal_container">
+
+
+
+
+
+</div><div id="row_289" class="row horizontal_container">
+
+<div id="column_290" class="column horizontal_container">
+
+<pre id="text_13" class="object text widget_container">Powered By</pre>
+
+
+
+
+
+</div><div id="column_291" class="column om horizontal_container">
+
+<img id="image_14" class="object image om widget_container" src="https://darshanpm-omstudio-dev-assets.zohostratus.in/pali_logo_color.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_292" class="column clients horizontal_container" onload_ = "f_Column292">
+
+<div id="page_clients15" class="object page clients widget_container" onload_ = "f_PageClients15">
+
+<div id="layout_293" class="layout vertical_container">
+
+<div id="row_294" class="row horizontal_container">
+
+<div id="column_295" class="column vertical_container">
+
+<div id="row_296" class="row clients horizontal_container" onload_ = "f_Row296">
+
+<pre id="text_16" class="object text clients widget_container">Clients</pre>
+
+
+
+
+
+</div><div id="row_297" class="row client_description horizontal_container">
+
+<pre id="text_17" class="object text client_description widget_container">Manage your clients and their access credentials</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_298" class="column add_new_client vertical_container" onload_ = "f_Column298">
+
+<div id="button_19" class="object button add_new_client widget_container" role="button" tabindex="0"  onload_ = "f_Button19">
+
+<div id="row_299" class="row add_new_client horizontal_container" onload_ = "f_Row299">
+
+<pre id="text_20" class="object text add_new_client widget_container">＋ Add New Client</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_300" class="row horizontal_container" onload_ = "f_Row300">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllClients37">
+<div id="container_all_clients37" class="object container widget_container" role="button" tabindex="0"  onload_ = "f_ContainerAllClients37">
+
+<div id="row_302" class="row name horizontal_container">
+
+<pre id="text_38" class="object text name widget_container" onload_ = "f_Text38"></pre>
+
+
+
+
+
+</div><div id="row_303" class="row description horizontal_container" onload_ = "f_Row303">
+
+<pre id="text_39" class="object text description widget_container" onload_ = "f_Text39"></pre>
+
+
+
+
+
+</div><div id="row_304" class="row horizontal_container">
+
+
+
+
+
+</div><div id="row_305" class="row horizontal_container">
+
+<div id="column_306" class="column view vertical_container" onload_ = "f_Column306">
+
+<div id="button_40" class="object button view widget_container">
+
+<div id="row_307" class="row label horizontal_container">
+
+<pre id="text_41" class="object text label widget_container">View ➜</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Column301" class = "dynamic" id="column_301"asso_wid_ref_="f_ContainerAllClients37">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Column301">
+<div id="column_301" class="column vertical_container" onload_ = "f_Column301"></div>
+</template>
+</div>
+
+
+
+
+</div>
+
+
+
+</div><div id="layout_308" class="layout add_client horizontal_container" onload_ = "f_Layout308">
+
+<div id="form_add_client21" class="object form add_client widget_container" onload_ = "f_FormAddClient21">
+
+<div id="column_309" class="column vertical_container" onload_ = "f_Column309">
+
+<div id="row_310" class="row name_label horizontal_container">
+
+<pre id="text_22" class="object text name_label widget_container">Client Name</pre>
+
+
+
+
+
+</div><div id="row_311" class="row name horizontal_container" onload_ = "f_Row311">
+
+<input id="text_field_23" class="object text_field name widget_container" value="" placeholder="e.g, production App" onload_ = "f_TextField23" type ="text">
+
+
+
+
+
+</div><div id="row_312" class="row description_label horizontal_container">
+
+<pre id="text_24" class="object text description_label widget_container">Description</pre>
+
+
+
+
+
+</div><div id="row_313" class="row description horizontal_container" onload_ = "f_Row313">
+
+<textarea id="text_area_25" class="object text_area description widget_container" placeholder="Describe the purpose of this client" onload_ = "f_TextArea25"></textarea>
+
+
+
+
+
+</div><div id="row_314" class="row client_id_label horizontal_container">
+
+<pre id="text_26" class="object text client_id_label widget_container">Client ID</pre>
+
+
+
+
+
+</div><div id="row_315" class="row client_id horizontal_container" onload_ = "f_Row315">
+
+<input id="text_field_27" class="object text_field client_id widget_container" value="" placeholder="" onload_ = "f_TextField27" type ="text">
+
+
+
+
+
+</div><div id="row_316" class="row client_secret_label horizontal_container">
+
+<pre id="text_28" class="object text client_secret_label widget_container">Client Secret</pre>
+
+
+
+
+
+</div><div id="row_317" class="row client_secret horizontal_container" onload_ = "f_Row317">
+
+<input id="text_field_29" class="object text_field client_secret widget_container" value="" placeholder="" onload_ = "f_TextField29" type ="text">
+
+
+
+
+
+</div><div id="row_318" class="row horizontal_container" onload_ = "f_Row318">
+
+<div id="column_319" class="column info horizontal_container">
+
+<img id="icon_info30" class="object icon info widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/info.png" onload_ = "f_IconInfo30" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_320" class="column vertical_container">
+
+<div id="row_321" class="row message1 horizontal_container">
+
+<pre id="text_31" class="object text message1 widget_container">Redirectional URL in api console should be </pre>
+
+
+
+
+
+</div><div id="row_322" class="row message2 horizontal_container">
+
+<pre id="text_32" class="object text message2 widget_container">https:localhost:2507/newProject</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_323" class="row horizontal_container" onload_ = "f_Row323">
+
+<div id="column_324" class="column cancel vertical_container" onload_ = "f_Column324">
+
+<div id="button_35" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button35">
+
+<div id="row_325" class="row label horizontal_container">
+
+<pre id="text_36" class="object text label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_326" class="column add vertical_container" onload_ = "f_Column326">
+
+<div id="button_33" class="object button add widget_container" role="button" tabindex="0"  onload_ = "f_Button33">
+
+<div id="row_327" class="row label horizontal_container">
+
+<pre id="text_34" class="object text label widget_container">Add Client</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_328" class="column client_info vertical_container" onload_ = "f_Column328">
+
+<div id="page_client_info42" class="object page client_info widget_container" onload_ = "f_PageClientInfo42">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerCurrentClient43">
+<div id="container_current_client43" class="object container widget_container" onload_ = "f_ContainerCurrentClient43">
+
+<div id="row_330" class="row back vertical_container">
+
+<div id="button_back53" class="object button back widget_container" role="button" tabindex="0"  onload_ = "f_ButtonBack53">
+
+<div id="row_331" class="row label horizontal_container">
+
+<pre id="text_54" class="object text label widget_container">⬅ Back to client</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_332" class="row horizontal_container">
+
+<div id="column_333" class="column vertical_container">
+
+<div id="row_334" class="row client_name horizontal_container">
+
+<pre id="text_61" class="object text client_name widget_container" onload_ = "f_Text61"></pre>
+
+
+
+
+
+</div><div id="row_335" class="row client_desc horizontal_container">
+
+<pre id="text_62" class="object text client_desc widget_container" onload_ = "f_Text62"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_336" class="column horizontal_container">
+
+<div id="column_337" class="column log vertical_container" onload_ = "f_Column337">
+
+<div id="button_log59" class="object button log widget_container" onload_ = "f_ButtonLog59">
+
+<div id="row_338" class="row label horizontal_container">
+
+<pre id="text_60" class="object text label widget_container">Activity Log</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_339" class="column edit_client vertical_container" onload_ = "f_Column339">
+
+<div id="button_55" class="object button edit_client widget_container" role="button" tabindex="0"  onload_ = "f_Button55">
+
+<div id="row_340" class="row label horizontal_container">
+
+<pre id="text_56" class="object text label widget_container">Edit Client</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_341" class="row vertical_container" onload_ = "f_Row341">
+
+<div id="row_342" class="row credentials horizontal_container">
+
+<pre id="text_67" class="object text credentials widget_container">Client Credentials</pre>
+
+
+
+
+
+</div><div id="row_343" class="row horizontal_container">
+
+<div id="column_344" class="column vertical_container">
+
+<div id="row_345" class="row client_id_label horizontal_container">
+
+<pre id="text_65" class="object text client_id_label widget_container">Client ID</pre>
+
+
+
+
+
+</div><div id="row_346" class="row client_id horizontal_container" onload_ = "f_Row346">
+
+<pre id="text_63" class="object text client_id widget_container" onload_ = "f_Text63"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_347" class="column vertical_container">
+
+<div id="row_348" class="row client_secret_label horizontal_container">
+
+<pre id="text_66" class="object text client_secret_label widget_container">Client Secret</pre>
+
+
+
+
+
+</div><div id="row_349" class="row client_secret horizontal_container" onload_ = "f_Row349">
+
+<pre id="text_64" class="object text client_secret widget_container" onload_ = "f_Text64"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_350" class="row horizontal_container">
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_351" class="row projects vertical_container" onload_ = "f_Row351">
+
+<div id="container_projects68" class="object container projects widget_container" onload_ = "f_ContainerProjects68">
+
+<div id="row_352" class="row horizontal_container">
+
+<div id="column_353" class="column vertical_container">
+
+<div id="row_354" class="row projects horizontal_container">
+
+<pre id="text_71" class="object text projects widget_container">Projects</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_355" class="row vertical_container" onload_ = "f_Row355">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllProjects72">
+<div id="container_all_projects72" class="object container widget_container" role="button" tabindex="0"  onload_ = "f_ContainerAllProjects72">
+
+<div id="column_357" class="column vertical_container">
+
+<div id="row_358" class="row project_name horizontal_container">
+
+<pre id="text_73" class="object text project_name widget_container" onload_ = "f_Text73"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_359" class="column horizontal_container">
+
+<div id="column_360" class="column expires_at horizontal_container" onload_ = "f_Column360">
+
+<pre id="text_77" class="object text expires_at widget_container" onload_ = "f_Text77"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_361" class="column horizontal_container">
+
+<div id="column_362" class="column status horizontal_container" onload_ = "f_Column362">
+
+<pre id="text_76" class="object text status widget_container" onload_ = "f_Text76"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row356" class = "dynamic" id="row_356"asso_wid_ref_="f_ContainerAllProjects72">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row356">
+<div id="row_356" class="row horizontal_container" onload_ = "f_Row356"></div>
+</template>
+</div>
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_363" class="row horizontal_container">
+
+<div id="layout_364" class="layout edit_client horizontal_container" onload_ = "f_Layout364">
+
+<div id="form_edit_client44" class="object form edit_client widget_container" onload_ = "f_FormEditClient44">
+
+<div id="column_365" class="column vertical_container" onload_ = "f_Column365">
+
+<div id="row_366" class="row name_label horizontal_container">
+
+<pre id="text_45" class="object text name_label widget_container">Client Name</pre>
+
+
+
+
+
+</div><div id="row_367" class="row name horizontal_container" onload_ = "f_Row367">
+
+<input id="text_field_46" class="object text_field name widget_container" value="" placeholder="e.g, production App" onload_ = "f_TextField46" type ="text">
+
+
+
+
+
+</div><div id="row_368" class="row description_label horizontal_container">
+
+<pre id="text_47" class="object text description_label widget_container">Description</pre>
+
+
+
+
+
+</div><div id="row_369" class="row description horizontal_container" onload_ = "f_Row369">
+
+<textarea id="text_area_48" class="object text_area description widget_container" placeholder="Describe the purpose of this client" onload_ = "f_TextArea48"></textarea>
+
+
+
+
+
+</div><div id="row_370" class="row horizontal_container" onload_ = "f_Row370">
+
+<div id="column_371" class="column cancel vertical_container" onload_ = "f_Column371">
+
+<div id="button_51" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button51">
+
+<div id="row_372" class="row label horizontal_container">
+
+<pre id="text_52" class="object text label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_373" class="column edit_client vertical_container" onload_ = "f_Column373">
+
+<div id="button_49" class="object button edit_client widget_container" role="button" tabindex="0"  onload_ = "f_Button49">
+
+<div id="row_374" class="row label horizontal_container">
+
+<pre id="text_50" class="object text label widget_container">Save</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row329" class = "dynamic" id="row_329"asso_wid_ref_="f_ContainerCurrentClient43">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row329">
+<div id="row_329" class="row vertical_container" onload_ = "f_Row329"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div><div id="column_375" class="column log vertical_container" onload_ = "f_Column375">
+
+<div id="page_log78" class="object page log widget_container" onload_ = "f_PageLog78">
+
+<div id="row_376" class="row header_log vertical_container">
+
+<div id="container_header_log79" class="object container header_log widget_container" onload_ = "f_ContainerHeaderLog79">
+
+<div id="row_377" class="row title horizontal_container">
+
+<pre id="text_80" class="object text title widget_container">Audit Log</pre>
+
+
+
+
+
+</div><div id="row_378" class="row subtitle horizontal_container">
+
+<pre id="text_81" class="object text subtitle widget_container">Track all actions and changes across your projects</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_379" class="row horizontal_container">
+
+<div id="column_380" class="column action horizontal_container">
+
+<pre id="text_82" class="object text action widget_container">Action</pre>
+
+
+
+
+
+</div><div id="column_381" class="column time horizontal_container">
+
+<pre id="text_85" class="object text time widget_container">Time</pre>
+
+
+
+
+
+</div><div id="column_382" class="column client_id horizontal_container">
+
+<pre id="text_84" class="object text client_id widget_container">Client Name</pre>
+
+
+
+
+
+</div><div id="column_383" class="column project_id horizontal_container">
+
+<pre id="text_83" class="object text project_id widget_container">Project Name</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_384" class="row log_parent vertical_container" onload_ = "f_Row384">
+
+<div id="container_log_parent86" class="object container log_parent widget_container" onload_ = "f_ContainerLogParent86">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllLog87">
+<div id="container_all_log87" class="object container widget_container" onload_ = "f_ContainerAllLog87">
+
+<div id="column_386" class="column action horizontal_container" onload_ = "f_Column386">
+
+<pre id="text_88" class="object text action widget_container" onload_ = "f_Text88"></pre>
+
+
+
+
+
+</div><div id="column_387" class="column time horizontal_container">
+
+<pre id="text_91" class="object text time widget_container" onload_ = "f_Text91"></pre>
+
+
+
+
+
+</div><div id="column_388" class="column client_id horizontal_container">
+
+<pre id="text_90" class="object text client_id widget_container" onload_ = "f_Text90"></pre>
+
+
+
+
+
+</div><div id="column_389" class="column project_id horizontal_container">
+
+<pre id="text_89" class="object text project_id widget_container" onload_ = "f_Text89"></pre>
+
+
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row385" class = "dynamic" id="row_385"asso_wid_ref_="f_ContainerAllLog87">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row385">
+<div id="row_385" class="row horizontal_container" onload_ = "f_Row385"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_390" class="column dashboard vertical_container" onload_ = "f_Column390">
+
+<div id="page_dashboard92" class="object page dashboard widget_container" onload_ = "f_PageDashboard92">
+
+<div id="row_391" class="row header_dashboard horizontal_container">
+
+<div id="container_93" class="object container header_dashboard widget_container">
+
+<div id="column_392" class="column vertical_container">
+
+<div id="row_393" class="row dashboardheading horizontal_container">
+
+<pre id="text_94" class="object text dashboardheading widget_container">Dashboard</pre>
+
+
+
+
+
+</div><div id="row_394" class="row subtitle horizontal_container">
+
+<pre id="text_95" class="object text subtitle widget_container">Overview of your token management system</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_395" class="row info_parent vertical_container">
+
+<div id="container_info_parent134" class="object container info_parent widget_container" onload_ = "f_ContainerInfoParent134">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllDashboardInfo135">
+<div id="container_all_dashboard_info135" class="object container widget_container" onload_ = "f_ContainerAllDashboardInfo135">
+
+<div id="column_397" class="column vertical_container" role="button" tabindex="0"  onload_ = "f_Column397">
+
+<div id="row_398" class="row horizontal_container">
+
+<div id="column_399" class="column vertical_container">
+
+<div id="row_400" class="row contact_icon horizontal_container">
+
+<img id="image_144" class="object image contact_icon widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/contact_icon.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_401" class="column rise horizontal_container">
+
+<img id="image_148" class="object image rise widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/rise.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_402" class="row total_clients horizontal_container">
+
+<pre id="text_136" class="object text total_clients widget_container" onload_ = "f_Text136"></pre>
+
+
+
+
+
+</div><div id="row_403" class="row total_clients_title horizontal_container">
+
+<pre id="text_140" class="object text total_clients_title widget_container">Total Clients</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_404" class="column vertical_container" role="button" tabindex="0"  onload_ = "f_Column404">
+
+<div id="row_405" class="row horizontal_container">
+
+<div id="column_406" class="column horizontal_container">
+
+<div id="column_407" class="column project_icon horizontal_container">
+
+<img id="image_145" class="object image project_icon widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/project_icon.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_408" class="column rise horizontal_container">
+
+<img id="image_148" class="object image rise widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/rise.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_409" class="row total_projects horizontal_container">
+
+<pre id="text_137" class="object text total_projects widget_container" onload_ = "f_Text137"></pre>
+
+
+
+
+
+</div><div id="row_410" class="row total_projects_title horizontal_container">
+
+<pre id="text_141" class="object text total_projects_title widget_container">Total Projects</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_411" class="column vertical_container" role="button" tabindex="0"  onload_ = "f_Column411">
+
+<div id="row_412" class="row horizontal_container">
+
+<div id="column_413" class="column horizontal_container">
+
+<div id="column_414" class="column valid_token horizontal_container">
+
+<img id="image_146" class="object image valid_token widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/valid_token.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_415" class="column rise horizontal_container">
+
+<img id="image_148" class="object image rise widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/rise.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_416" class="row valid_tokens horizontal_container">
+
+<pre id="text_139" class="object text valid_tokens widget_container" onload_ = "f_Text139"></pre>
+
+
+
+
+
+</div><div id="row_417" class="row valid_tokens_title horizontal_container">
+
+<pre id="text_143" class="object text valid_tokens_title widget_container">Valid Tokens</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_418" class="column vertical_container" role="button" tabindex="0"  onload_ = "f_Column418">
+
+<div id="row_419" class="row horizontal_container">
+
+<div id="column_420" class="column horizontal_container">
+
+<div id="column_421" class="column expired_token horizontal_container">
+
+<img id="image_147" class="object image expired_token widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/expired_token.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_422" class="column rise horizontal_container">
+
+<img id="image_148" class="object image rise widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/rise.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_423" class="row expired_tokens horizontal_container">
+
+<pre id="text_138" class="object text expired_tokens widget_container" onload_ = "f_Text138"></pre>
+
+
+
+
+
+</div><div id="row_424" class="row expired_tokens_title horizontal_container">
+
+<pre id="text_142" class="object text expired_tokens_title widget_container">Expired Tokens</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row396" class = "dynamic" id="row_396"asso_wid_ref_="f_ContainerAllDashboardInfo135">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row396">
+<div id="row_396" class="row horizontal_container" onload_ = "f_Row396"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div><div id="row_425" class="row horizontal_container">
+
+<div id="column_426" class="column token_activity vertical_container" onload_ = "f_Column426">
+
+<div id="container_97" class="object container token_activity widget_container" onload_ = "f_Container97">
+
+<div id="row_427" class="row heading horizontal_container">
+
+<pre id="text_98" class="object text heading widget_container">Token Activity (7 Days Overview)</pre>
+
+
+
+
+
+</div><div id="row_428" class="row vertical_container">
+
+<div id="row_429" class="row horizontal_container">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllWeekActivity109">
+<div id="container_all_week_activity109" class="object container widget_container" onload_ = "f_ContainerAllWeekActivity109">
+
+<div id="column_431" class="column vertical_container">
+
+<div id="row_432" class="row horizontal_container" onload_ = "f_Row432">
+
+
+
+
+
+</div><div id="row_433" class="row horizontal_container" onload_ = "f_Row433">
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_434" class="column vertical_container">
+
+<div id="row_435" class="row horizontal_container" onload_ = "f_Row435">
+
+
+
+
+
+</div><div id="row_436" class="row horizontal_container" onload_ = "f_Row436">
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_437" class="column vertical_container">
+
+<div id="row_438" class="row horizontal_container" onload_ = "f_Row438">
+
+
+
+
+
+</div><div id="row_439" class="row horizontal_container" onload_ = "f_Row439">
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Column430" class = "dynamic" id="column_430"asso_wid_ref_="f_ContainerAllWeekActivity109">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Column430">
+<div id="column_430" class="column horizontal_container" onload_ = "f_Column430"></div>
+</template>
+</div>
+
+
+
+
+</div><div id="row_440" class="row horizontal_container">
+
+<div id="column_441" class="column horizontal_container">
+
+<pre id="text_99" class="object text widget_container">1</pre>
+
+
+
+
+
+</div><div id="column_442" class="column horizontal_container">
+
+<pre id="text_100" class="object text widget_container">2</pre>
+
+
+
+
+
+</div><div id="column_443" class="column horizontal_container">
+
+<pre id="text_101" class="object text widget_container">3</pre>
+
+
+
+
+
+</div><div id="column_444" class="column horizontal_container">
+
+<pre id="text_102" class="object text widget_container">4</pre>
+
+
+
+
+
+</div><div id="column_445" class="column horizontal_container">
+
+<pre id="text_103" class="object text widget_container">5</pre>
+
+
+
+
+
+</div><div id="column_446" class="column horizontal_container">
+
+<pre id="text_104" class="object text widget_container">6</pre>
+
+
+
+
+
+</div><div id="column_447" class="column horizontal_container">
+
+<pre id="text_105" class="object text widget_container">7</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_448" class="row horizontal_container">
+
+<div id="column_449" class="column horizontal_container">
+
+<div id="column_450" class="column horizontal_container">
+
+
+
+
+
+</div><div id="column_451" class="column horizontal_container">
+
+<pre id="text_106" class="object text widget_container">Created</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_452" class="column horizontal_container">
+
+<div id="column_453" class="column horizontal_container">
+
+
+
+
+
+</div><div id="column_454" class="column horizontal_container">
+
+<pre id="text_107" class="object text widget_container">Regenerated</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_455" class="column horizontal_container">
+
+<div id="column_456" class="column horizontal_container">
+
+
+
+
+
+</div><div id="column_457" class="column horizontal_container">
+
+<pre id="text_108" class="object text widget_container">Deleted</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_458" class="column token_status vertical_container" onload_ = "f_Column458">
+
+<div id="container_110" class="object container token_status widget_container">
+
+<div id="row_459" class="row heading horizontal_container">
+
+<pre id="text_111" class="object text heading widget_container">Token Status Distribution</pre>
+
+
+
+
+
+</div><div id="row_460" class="row horizontal_container">
+
+<div id="column_461" class="column horizontal_container" onload_ = "f_Column461">
+
+<div id="column_462" class="column valid_text horizontal_container">
+
+<div id="column_463" class="column valid horizontal_container">
+
+<pre id="text_112" class="object text valid widget_container">Valid : </pre>
+
+
+
+
+
+</div><div id="column_464" class="column valid_tokens horizontal_container">
+
+<pre id="text_113" class="object text valid_tokens widget_container" onload_ = "f_Text113"></pre>
+
+
+
+
+
+</div><div id="column_465" class="column percentage1 horizontal_container">
+
+<pre id="text_116" class="object text percentage1 widget_container" onload_ = "f_Text116"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_466" class="column chart horizontal_container">
+
+<div id="column_467" class="column valid horizontal_container" onload_ = "f_Column467">
+
+
+
+
+
+</div><div id="column_468" class="column expired horizontal_container" onload_ = "f_Column468">
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_469" class="column expired_text horizontal_container">
+
+<div id="column_470" class="column expired horizontal_container">
+
+<pre id="text_114" class="object text expired widget_container">Expired : </pre>
+
+
+
+
+
+</div><div id="column_471" class="column expired_tokens horizontal_container">
+
+<pre id="text_115" class="object text expired_tokens widget_container" onload_ = "f_Text115"></pre>
+
+
+
+
+
+</div><div id="column_472" class="column percentage2 horizontal_container">
+
+<pre id="text_117" class="object text percentage2 widget_container" onload_ = "f_Text117"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="column_473" class="column horizontal_container" onload_ = "f_Column473">
+
+<div id="column_474" class="column no_data horizontal_container">
+
+<pre id="text_118" class="object text no_data widget_container">No Data Available</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_475" class="row horizontal_container">
+
+<div id="column_476" class="column project_per_client vertical_container" onload_ = "f_Column476">
+
+<div id="container_119" class="object container project_per_client widget_container" onload_ = "f_Container119">
+
+<div id="row_477" class="row heading horizontal_container">
+
+<pre id="text_120" class="object text heading widget_container">Project Per Client</pre>
+
+
+
+
+
+</div><div id="row_478" class="row vertical_container" onload_ = "f_Row478">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllClients121">
+<div id="container_all_clients121" class="object container widget_container" onload_ = "f_ContainerAllClients121">
+
+<div id="column_480" class="column horizontal_container">
+
+<div id="column_481" class="column vertical_container" onload_ = "f_Column481">
+
+<div id="row_482" class="row profile horizontal_container">
+
+<img id="image_125" class="object image profile widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/profile.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_483" class="column name horizontal_container">
+
+<pre id="text_122" class="object text name widget_container" onload_ = "f_Text122"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_484" class="column horizontal_container">
+
+<div id="column_485" class="column project_count horizontal_container">
+
+<pre id="text_123" class="object text project_count widget_container" onload_ = "f_Text123"></pre>
+
+
+
+
+
+</div><div id="column_486" class="column projects horizontal_container">
+
+<pre id="text_124" class="object text projects widget_container"> Projects</pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row479" class = "dynamic" id="row_479"asso_wid_ref_="f_ContainerAllClients121">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row479">
+<div id="row_479" class="row horizontal_container" onload_ = "f_Row479"></div>
+</template>
+</div>
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_487" class="column recent_activity vertical_container" onload_ = "f_Column487">
+
+<div id="container_126" class="object container recent_activity widget_container">
+
+<div id="row_488" class="row horizontal_container">
+
+<div id="column_489" class="column heading horizontal_container">
+
+<pre id="text_127" class="object text heading widget_container">Recent Activity</pre>
+
+
+
+
+
+</div><div id="column_490" class="column view_all horizontal_container" role="button" tabindex="0"  onload_ = "f_Column490">
+
+<pre id="text_128" class="object text view_all widget_container">View All</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_491" class="row log_parent vertical_container">
+
+<div id="container_log_parent129" class="object container log_parent widget_container" onload_ = "f_ContainerLogParent129">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllRecentActivity130">
+<div id="container_all_recent_activity130" class="object container widget_container" onload_ = "f_ContainerAllRecentActivity130">
+
+<div id="column_493" class="column horizontal_container">
+
+<div id="column_494" class="column horizontal_container" onload_ = "f_Column494">
+
+<div id="column_495" class="column action horizontal_container">
+
+<pre id="text_131" class="object text action widget_container" onload_ = "f_Text131"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_496" class="column details horizontal_container">
+
+<pre id="text_132" class="object text details widget_container" onload_ = "f_Text132"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_497" class="column time horizontal_container">
+
+<pre id="text_133" class="object text time widget_container" onload_ = "f_Text133"></pre>
+
+
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row492" class = "dynamic" id="row_492"asso_wid_ref_="f_ContainerAllRecentActivity130">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row492">
+<div id="row_492" class="row horizontal_container" onload_ = "f_Row492"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_498" class="column project_info vertical_container" onload_ = "f_Column498">
+
+<div id="page_project_info149" class="object page project_info widget_container" onload_ = "f_PageProjectInfo149">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerCurrentProject150">
+<div id="container_current_project150" class="object container widget_container" onload_ = "f_ContainerCurrentProject150">
+
+<div id="row_500" class="row vertical_container" onload_ = "f_Row500">
+
+<div id="row_501" class="row back vertical_container">
+
+<div id="button_back151" class="object button back widget_container" role="button" tabindex="0"  onload_ = "f_ButtonBack151">
+
+<div id="row_502" class="row label horizontal_container">
+
+<pre id="text_152" class="object text label widget_container">⬅ Back to Clients</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_503" class="row horizontal_container">
+
+<div id="column_504" class="column vertical_container">
+
+<div id="row_505" class="row horizontal_container">
+
+<div id="column_506" class="column project_name horizontal_container">
+
+<pre id="text_157" class="object text project_name widget_container" onload_ = "f_Text157"></pre>
+
+
+
+
+
+</div><div id="column_507" class="column status horizontal_container" onload_ = "f_Column507">
+
+<pre id="text_159" class="object text status widget_container" onload_ = "f_Text159"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_508" class="row project_description horizontal_container">
+
+<pre id="text_158" class="object text project_description widget_container" onload_ = "f_Text158"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_509" class="column horizontal_container">
+
+<div id="column_510" class="column edit_project vertical_container" onload_ = "f_Column510">
+
+<div id="button_edit_project153" class="object button edit_project widget_container" role="button" tabindex="0"  onload_ = "f_ButtonEditProject153">
+
+<div id="row_511" class="row label horizontal_container">
+
+<pre id="text_154" class="object text label widget_container">Edit Project</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_512" class="column delete_project vertical_container" onload_ = "f_Column512">
+
+<div id="button_delete_project155" class="object button delete_project widget_container" role="button" tabindex="0"  onload_ = "f_ButtonDeleteProject155">
+
+<div id="row_513" class="row label horizontal_container">
+
+<pre id="text_156" class="object text label widget_container">Delete Project</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="row_514" class="row vertical_container" onload_ = "f_Row514">
+
+<div id="row_515" class="row credentials horizontal_container">
+
+<pre id="text_163" class="object text credentials widget_container">Token credentials</pre>
+
+
+
+
+
+</div><div id="row_516" class="row access_label horizontal_container">
+
+<pre id="text_160" class="object text access_label widget_container">Access Token</pre>
+
+
+
+
+
+</div><div id="row_517" class="row access_token horizontal_container" onload_ = "f_Row517">
+
+<div id="box_access_token165" class="object box access_token widget_container" onload_ = "f_BoxAccessToken165">
+
+<div id="column_518" class="column label horizontal_container">
+
+<pre id="text_166" class="object text label widget_container" onload_ = "f_Text166"></pre>
+
+
+
+
+
+</div><div id="column_519" class="column copy_access_token vertical_container">
+
+<img id="icon_copy_access_token167" class="object icon copy_access_token widget_container" src="https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png" role="button" tabindex="0"  onload_ = "f_IconCopyAccessToken167" draggable="false"></img>
+
+<div id="row_520" class="row label horizontal_container">
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_521" class="row refresh_label horizontal_container">
+
+<pre id="text_161" class="object text refresh_label widget_container">Refresh Token</pre>
+
+
+
+
+
+</div><div id="row_522" class="row refresh_token horizontal_container" onload_ = "f_Row522">
+
+<div id="box_refresh_token168" class="object box refresh_token widget_container" onload_ = "f_BoxRefreshToken168">
+
+<div id="column_523" class="column label horizontal_container">
+
+<pre id="text_169" class="object text label widget_container" onload_ = "f_Text169"></pre>
+
+
+
+
+
+</div><div id="column_524" class="column copy_refresh_token vertical_container">
+
+<img id="icon_copy_refresh_token170" class="object icon copy_refresh_token widget_container" src="https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png" role="button" tabindex="0"  onload_ = "f_IconCopyRefreshToken170" draggable="false"></img>
+
+<div id="row_525" class="row label horizontal_container">
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_526" class="row time_label horizontal_container">
+
+<pre id="text_162" class="object text time_label widget_container">Created Time</pre>
+
+
+
+
+
+</div><div id="row_527" class="row created_date vertical_container" onload_ = "f_Row527">
+
+<div id="box_created_date171" class="object box created_date widget_container" onload_ = "f_BoxCreatedDate171">
+
+<div id="row_528" class="row label horizontal_container">
+
+<pre id="text_172" class="object text label widget_container" onload_ = "f_Text172"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_529" class="row scope_label horizontal_container">
+
+<pre id="text_164" class="object text scope_label widget_container">Scope</pre>
+
+
+
+
+
+</div><div id="row_530" class="row scopes vertical_container" onload_ = "f_Row530">
+
+<div id="box_177" class="object box scopes widget_container">
+
+<div id="row_531" class="row label horizontal_container">
+
+<pre id="text_178" class="object text label widget_container" onload_ = "f_Text178"></pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="layout_532" class="layout edit_project horizontal_container" onload_ = "f_Layout532">
+
+<div id="form_179" class="object form edit_project widget_container" onload_ = "f_Form179">
+
+<div id="column_533" class="column vertical_container" onload_ = "f_Column533">
+
+<div id="row_534" class="row name_label horizontal_container">
+
+<pre id="text_180" class="object text name_label widget_container">Project Name</pre>
+
+
+
+
+
+</div><div id="row_535" class="row name horizontal_container" onload_ = "f_Row535">
+
+<input id="text_field_181" class="object text_field name widget_container" value="" placeholder="" onload_ = "f_TextField181" type ="text">
+
+
+
+
+
+</div><div id="row_536" class="row description_label horizontal_container">
+
+<pre id="text_182" class="object text description_label widget_container">Description</pre>
+
+
+
+
+
+</div><div id="row_537" class="row description horizontal_container" onload_ = "f_Row537">
+
+<textarea id="text_area_183" class="object text_area description widget_container" placeholder="Describe the purpose of this project" onload_ = "f_TextArea183"></textarea>
+
+
+
+
+
+</div><div id="row_538" class="row scope_label horizontal_container">
+
+<pre id="text_184" class="object text scope_label widget_container">Scope</pre>
+
+
+
+
+
+</div><div id="row_539" class="row scope horizontal_container" onload_ = "f_Row539">
+
+<input id="text_field_185" class="object text_field scope widget_container" value="" placeholder="Give scope comma separated" onload_ = "f_TextField185" type ="text">
+
+
+
+
+
+</div><div id="row_540" class="row horizontal_container">
+
+<div id="column_541" class="column check_box horizontal_container" onload_ = "f_Column541">
+
+<img id="image_191" class="object image check_box widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/check_box.png" role="button" tabindex="0"  onload_ = "f_Image191" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_542" class="column unchecked horizontal_container" onload_ = "f_Column542">
+
+<img id="image_192" class="object image unchecked widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/unchecked.png" role="button" tabindex="0"  onload_ = "f_Image192" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_543" class="column auto_label horizontal_container">
+
+<pre id="text_186" class="object text auto_label widget_container">Auto Regeneration</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_544" class="row horizontal_container" onload_ = "f_Row544">
+
+<div id="column_545" class="column cancel vertical_container" onload_ = "f_Column545">
+
+<div id="button_189" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button189">
+
+<div id="row_546" class="row label horizontal_container">
+
+<pre id="text_190" class="object text label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_547" class="column edit_project vertical_container" onload_ = "f_Column547">
+
+<div id="button_edit_project187" class="object button edit_project widget_container" role="button" tabindex="0"  onload_ = "f_ButtonEditProject187">
+
+<div id="row_548" class="row label horizontal_container">
+
+<pre id="text_188" class="object text label widget_container"> Save </pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row499" class = "dynamic" id="row_499"asso_wid_ref_="f_ContainerCurrentProject150">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row499">
+<div id="row_499" class="row vertical_container" onload_ = "f_Row499"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div><div id="column_549" class="column trash vertical_container" onload_ = "f_Column549">
+
+<div id="page_trash193" class="object page trash widget_container" onload_ = "f_PageTrash193">
+
+<div id="row_550" class="row horizontal_container">
+
+<div id="column_551" class="column vertical_container">
+
+<div id="row_552" class="row trashheading horizontal_container">
+
+<pre id="text_194" class="object text trashheading widget_container">Trash</pre>
+
+
+
+
+
+</div><div id="row_553" class="row des horizontal_container">
+
+<pre id="text_195" class="object text des widget_container">View deleted items and restore or delete them</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_554" class="column clear_all vertical_container">
+
+<div id="button_clear_all196" class="object button clear_all widget_container" role="button" tabindex="0"  onload_ = "f_ButtonClearAll196">
+
+<div id="row_555" class="row label horizontal_container">
+
+<pre id="text_197" class="object text label widget_container">🗑️ Clear Trash</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_556" class="row all_deleted_clients_parent vertical_container">
+
+<div id="container_all_deleted_clients_parent198" class="object container all_deleted_clients_parent widget_container" onload_ = "f_ContainerAllDeletedClientsParent198">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllDeletedClients199">
+<div id="container_all_deleted_clients199" class="object container widget_container" onload_ = "f_ContainerAllDeletedClients199">
+
+<div id="column_558" class="column horizontal_container">
+
+<div id="column_559" class="column vertical_container" onload_ = "f_Column559">
+
+<div id="row_560" class="row icon horizontal_container">
+
+<img id="image_200" class="object image icon widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/contact_icon.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_561" class="column vertical_container">
+
+<div id="row_562" class="row name horizontal_container">
+
+<pre id="text_201" class="object text name widget_container" onload_ = "f_Text201"></pre>
+
+
+
+
+
+</div><div id="row_563" class="row client_id horizontal_container">
+
+<pre id="text_203" class="object text client_id widget_container" onload_ = "f_Text203"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="column_564" class="column horizontal_container">
+
+<div id="column_565" class="column deleted_title horizontal_container">
+
+<pre id="text_204" class="object text deleted_title widget_container">Deleted at </pre>
+
+
+
+
+
+</div><div id="column_566" class="column deleted_date horizontal_container">
+
+<pre id="text_205" class="object text deleted_date widget_container" onload_ = "f_Text205"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_567" class="column horizontal_container">
+
+<div id="column_568" class="column restore_btn vertical_container">
+
+<div id="button_restore_btn206" class="object button restore_btn widget_container" role="button" tabindex="0"  onload_ = "f_ButtonRestoreBtn206">
+
+<div id="row_569" class="row label horizontal_container">
+
+<pre id="text_207" class="object text label widget_container">↺ Restore</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_570" class="column delete_btn horizontal_container">
+
+<div id="button_delete_btn208" class="object button delete_btn widget_container" role="button" tabindex="0"  onload_ = "f_ButtonDeleteBtn208">
+
+<div id="column_571" class="column cross_button horizontal_container">
+
+<img id="image_209" class="object image cross_button widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/cross-button.png" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_572" class="column label horizontal_container">
+
+<pre id="text_210" class="object text label widget_container"> Delete Forever</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row557" class = "dynamic" id="row_557"asso_wid_ref_="f_ContainerAllDeletedClients199">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row557">
+<div id="row_557" class="row horizontal_container" onload_ = "f_Row557"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div><div id="row_573" class="row all_deleted_projects_parent vertical_container">
+
+<div id="container_all_deleted_projects_parent211" class="object container all_deleted_projects_parent widget_container" onload_ = "f_ContainerAllDeletedProjectsParent211">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllDeletedProjects212">
+<div id="container_all_deleted_projects212" class="object container widget_container" onload_ = "f_ContainerAllDeletedProjects212">
+
+<div id="column_575" class="column horizontal_container">
+
+<div id="column_576" class="column vertical_container" onload_ = "f_Column576">
+
+<div id="row_577" class="row icon horizontal_container">
+
+<img id="image_213" class="object image icon widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/profile.png" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_578" class="column vertical_container">
+
+<div id="row_579" class="row name horizontal_container">
+
+<pre id="text_214" class="object text name widget_container" onload_ = "f_Text214"></pre>
+
+
+
+
+
+</div><div id="row_580" class="row description horizontal_container">
+
+<pre id="text_216" class="object text description widget_container" onload_ = "f_Text216"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="column_581" class="column horizontal_container">
+
+<div id="column_582" class="column deleted_title horizontal_container">
+
+<pre id="text_217" class="object text deleted_title widget_container">Deleted at </pre>
+
+
+
+
+
+</div><div id="column_583" class="column deleted_date horizontal_container">
+
+<pre id="text_218" class="object text deleted_date widget_container" onload_ = "f_Text218"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_584" class="column horizontal_container">
+
+<div id="column_585" class="column restore_btn vertical_container">
+
+<div id="button_restore_btn219" class="object button restore_btn widget_container" role="button" tabindex="0"  onload_ = "f_ButtonRestoreBtn219">
+
+<div id="row_586" class="row label horizontal_container">
+
+<pre id="text_220" class="object text label widget_container">↺ Restore</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_587" class="column delete_btn horizontal_container">
+
+<div id="button_delete_btn221" class="object button delete_btn widget_container" role="button" tabindex="0"  onload_ = "f_ButtonDeleteBtn221">
+
+<div id="column_588" class="column cross_button horizontal_container">
+
+<img id="image_222" class="object image cross_button widget_container" src="https://vijayapriyags-omstudio-dev-assets.zohostratus.in/cross-button.png" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_589" class="column label horizontal_container">
+
+<pre id="text_223" class="object text label widget_container"> Delete Forever</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row574" class = "dynamic" id="row_574"asso_wid_ref_="f_ContainerAllDeletedProjects212">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row574">
+<div id="row_574" class="row horizontal_container" onload_ = "f_Row574"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_590" class="column client_overview vertical_container" onload_ = "f_Column590">
+
+<div id="page_client_overview224" class="object page client_overview widget_container" onload_ = "f_PageClientOverview224">
+
+<div id="row_591" class="row client_header horizontal_container" onload_ = "f_Row591">
+
+<div id="container_client_header225" class="object container client_header widget_container" onload_ = "f_ContainerClientHeader225">
+
+<div id="column_592" class="column current_client_parent vertical_container">
+
+<div id="container_226" class="object container current_client_parent widget_container" onload_ = "f_Container226">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerCurrentClient227">
+<div id="container_current_client227" class="object container widget_container" onload_ = "f_ContainerCurrentClient227">
+
+<div id="row_594" class="row clientname horizontal_container" onload_ = "f_Row594">
+
+<pre id="text_228" class="object text clientname widget_container" onload_ = "f_Text228"></pre>
+
+
+
+
+
+</div><div id="row_595" class="row description horizontal_container">
+
+<pre id="text_229" class="object text description widget_container" onload_ = "f_Text229"></pre>
+
+
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row593" class = "dynamic" id="row_593"asso_wid_ref_="f_ContainerCurrentClient227">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row593">
+<div id="row_593" class="row vertical_container" onload_ = "f_Row593"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div><div id="column_596" class="column horizontal_container">
+
+<div id="column_597" class="column add_project vertical_container" onload_ = "f_Column597">
+
+<div id="button_add_project230" class="object button add_project widget_container" role="button" tabindex="0"  onload_ = "f_ButtonAddProject230">
+
+<div id="row_598" class="row label horizontal_container">
+
+<pre id="text_231" class="object text label widget_container">Add Project</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_599" class="column client_info vertical_container" onload_ = "f_Column599">
+
+<div id="button_client_info232" class="object button client_info widget_container" role="button" tabindex="0"  onload_ = "f_ButtonClientInfo232">
+
+<div id="row_600" class="row label horizontal_container">
+
+<pre id="text_233" class="object text label widget_container">Info</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_601" class="column delete_client vertical_container" onload_ = "f_Column601">
+
+<div id="button_delete_client234" class="object button delete_client widget_container" role="button" tabindex="0"  onload_ = "f_ButtonDeleteClient234">
+
+<div id="row_602" class="row label horizontal_container">
+
+<pre id="text_235" class="object text label widget_container">Delete</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="row_603" class="row horizontal_container">
+
+<div id="layout_604" class="layout project_parent vertical_container" onload_ = "f_Layout604">
+
+<div id="container_project_parent244" class="object container project_parent widget_container" onload_ = "f_ContainerProjectParent244">
+
+
+<!-- WIDGET - TEMPLATE -->
+<template class="f_ContainerAllProjects245">
+<div id="container_all_projects245" class="object container widget_container" onload_ = "f_ContainerAllProjects245">
+
+<div id="layout_606" class="layout horizontal_container" onload_ = "f_Layout606">
+
+<div id="column_607" class="column vertical_container">
+
+<div id="row_608" class="row heading horizontal_container">
+
+<div id="column_609" class="column name horizontal_container">
+
+<pre id="text_246" class="object text name widget_container" onload_ = "f_Text246"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_610" class="row horizontal_container" onload_ = "f_Row610">
+
+<div id="column_611" class="column horizontal_container" onload_ = "f_Column611">
+
+<div id="column_612" class="column access_token horizontal_container">
+
+<pre id="text_248" class="object text access_token widget_container" onload_ = "f_Text248"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="column_613" class="column copy horizontal_container">
+
+<img id="icon_249" class="object icon copy widget_container" src="https://darshanpm-omstudio-dev-assets.zohostratus.in/copy.png" role="button" tabindex="0"  onload_ = "f_Icon249" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_614" class="column regenerate horizontal_container">
+
+<img id="icon_250" class="object icon regenerate widget_container" src="https://darshanpm-omstudio-dev-assets.zohostratus.in/regenerate.png" role="button" tabindex="0"  onload_ = "f_Icon250" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_615" class="row horizontal_container">
+
+<div id="column_616" class="column status horizontal_container" onload_ = "f_Column616">
+
+<pre id="text_251" class="object text status widget_container" onload_ = "f_Text251"></pre>
+
+
+
+
+
+</div><div id="column_617" class="column date horizontal_container" onload_ = "f_Column617">
+
+<pre id="text_252" class="object text date widget_container" onload_ = "f_Text252"></pre>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div><div id="column_618" class="column horizontal_container">
+
+<div id="column_619" class="column info horizontal_container">
+
+<img id="icon_info247" class="object icon info widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/info.png" role="button" tabindex="0"  onload_ = "f_IconInfo247" draggable="false"></img>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+</template>
+<div onload_="dynamic_f_Row605" class = "dynamic" id="row_605"asso_wid_ref_="f_ContainerAllProjects245">
+<!-- LAYOUT - TEMPLATE -->
+<template class="f_Row605">
+<div id="row_605" class="row horizontal_container" onload_ = "f_Row605"></div>
+</template>
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_620" class="row horizontal_container">
+
+<div id="layout_621" class="layout add_project horizontal_container" onload_ = "f_Layout621">
+
+<div id="form_add_project253" class="object form add_project widget_container" onload_ = "f_FormAddProject253">
+
+<div id="column_622" class="column vertical_container" onload_ = "f_Column622">
+
+<div id="row_623" class="row name_label horizontal_container">
+
+<pre id="text_254" class="object text name_label widget_container">Project Name</pre>
+
+
+
+
+
+</div><div id="row_624" class="row name horizontal_container" onload_ = "f_Row624">
+
+<input id="text_field_255" class="object text_field name widget_container" value="" placeholder="e.g, Cliq Tokens" onload_ = "f_TextField255" type ="text">
+
+
+
+
+
+</div><div id="row_625" class="row description_label horizontal_container">
+
+<pre id="text_256" class="object text description_label widget_container">Description</pre>
+
+
+
+
+
+</div><div id="row_626" class="row description horizontal_container" onload_ = "f_Row626">
+
+<textarea id="text_area_257" class="object text_area description widget_container" placeholder="Describe the purpose of this project" onload_ = "f_TextArea257"></textarea>
+
+
+
+
+
+</div><div id="row_627" class="row scope_label horizontal_container">
+
+<pre id="text_258" class="object text scope_label widget_container">Scope</pre>
+
+
+
+
+
+</div><div id="row_628" class="row scope horizontal_container" onload_ = "f_Row628">
+
+<input id="text_field_259" class="object text_field scope widget_container" value="" placeholder="Give scope comma separated" onload_ = "f_TextField259" type ="text">
+
+
+
+
+
+</div><div id="row_629" class="row horizontal_container">
+
+<div id="column_630" class="column check_box horizontal_container" onload_ = "f_Column630">
+
+<img id="image_265" class="object image check_box widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/check_box.png" role="button" tabindex="0"  onload_ = "f_Image265" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_631" class="column unchecked horizontal_container" onload_ = "f_Column631">
+
+<img id="image_266" class="object image unchecked widget_container" src="https://abiprasathr-omstudio-dev-assets.zohostratus.in/unchecked.png" role="button" tabindex="0"  onload_ = "f_Image266" draggable="false"></img>
+
+
+
+
+
+</div><div id="column_632" class="column auto_label horizontal_container">
+
+<pre id="text_260" class="object text auto_label widget_container">Auto Regeneration</pre>
+
+
+
+
+
+</div>
+
+
+
+</div><div id="row_633" class="row horizontal_container" onload_ = "f_Row633">
+
+<div id="column_634" class="column cancel vertical_container" onload_ = "f_Column634">
+
+<div id="button_263" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button263">
+
+<div id="row_635" class="row label horizontal_container">
+
+<pre id="text_264" class="object text label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_636" class="column add_project vertical_container" onload_ = "f_Column636">
+
+<div id="button_add_project261" class="object button add_project widget_container" role="button" tabindex="0"  onload_ = "f_ButtonAddProject261">
+
+<div id="row_637" class="row label horizontal_container">
+
+<pre id="text_262" class="object text label widget_container">Add Project</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_638" class="row horizontal_container">
+
+<div id="layout_639" class="layout redirection_alert vertical_container" onload_ = "f_Layout639">
+
+<div id="alert_redirection_alert236" class="object alert redirection_alert widget_container" onload_ = "f_AlertRedirectionAlert236">
+
+<div id="row_640" class="row vertical_container" onload_ = "f_Row640">
+
+<div id="row_641" class="row message1 horizontal_container">
+
+<pre id="text_237" class="object text message1 widget_container">You are about to leave this website and be </pre>
+
+
+
+
+
+</div><div id="row_642" class="row message2 horizontal_container">
+
+<pre id="text_238" class="object text message2 widget_container">redirected to https://accounts.zoho.in/oauth/v2/auth</pre>
+
+
+
+
+
+</div><div id="row_643" class="row message3 horizontal_container">
+
+<pre id="text_239" class="object text message3 widget_container">Do you want to continue?</pre>
+
+
+
+
+
+</div><div id="row_644" class="row horizontal_container">
+
+<div id="column_645" class="column cancel vertical_container" onload_ = "f_Column645">
+
+<div id="button_242" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button242">
+
+<div id="row_646" class="row label horizontal_container">
+
+<pre id="text_243" class="object text label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_647" class="column confirm vertical_container" onload_ = "f_Column647">
+
+<div id="button_240" class="object button confirm widget_container" role="button" tabindex="0"  onload_ = "f_Button240">
+
+<div id="row_648" class="row label horizontal_container">
+
+<pre id="text_241" class="object text label widget_container">OK</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div><div id="row_649" class="row horizontal_container">
+
+<div id="layout_650" class="layout delete_client horizontal_container" onload_ = "f_Layout650">
+
+<div id="form_267" class="object form delete_client widget_container">
+
+<div id="column_651" class="column vertical_container" onload_ = "f_Column651">
+
+<div id="row_652" class="row confirmation_msg horizontal_container">
+
+<pre id="text_268" class="object text confirmation_msg widget_container">Are you sure to delete the client</pre>
+
+
+
+
+
+</div><div id="row_653" class="row horizontal_container">
+
+<div id="column_654" class="column cancel vertical_container" onload_ = "f_Column654">
+
+<div id="button_269" class="object button cancel widget_container" role="button" tabindex="0"  onload_ = "f_Button269">
+
+<div id="row_655" class="row cancel_label horizontal_container">
+
+<pre id="text_270" class="object text cancel_label widget_container">Cancel</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div><div id="column_656" class="column delete vertical_container" onload_ = "f_Column656">
+
+<div id="button_271" class="object button delete widget_container" role="button" tabindex="0"  onload_ = "f_Button271">
+
+<div id="row_657" class="row delete_label horizontal_container">
+
+<pre id="text_272" class="object text delete_label widget_container">Delete</pre>
+
+
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+<script src="/js/utils.js"></script>
+<script src="/js/indexed_db.js"></script>
+
+<script src="/js/layout_275.js" data-dynamic="true"></script>
+<script src="/js/ui_authify1.js" data-dynamic="true"></script>
+<script src="/js/keyboard_utils.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
